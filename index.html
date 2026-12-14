@@ -1,0 +1,3440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#78350F" />
+  <title>ChaiKhata POS — Tea &amp; Snacks Hotel</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & MOBILE-FIRST RESET (ZERO EXTERNAL DEPENDENCIES)
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg-page: #FDFBF7;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F7F3EB;
+      --border: #E7E0D5;
+      --border-amber: #FCD34D;
+      --text-main: #1C1917;
+      --text-muted: #57534E;
+
+      --amber-50: #FFFBEB;
+      --amber-100: #FEF3C7;
+      --amber-500: #F59E0B;
+      --amber-600: #D97706;
+      --amber-700: #B45309;
+      --amber-800: #92400E;
+      --amber-900: #78350F;
+
+      --emerald-50: #ECFDF5;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+
+      --rose-50: #FFF1F2;
+      --rose-600: #E11D48;
+      --rose-700: #BE123C;
+
+      --blue-50: #EFF6FF;
+      --blue-600: #2563EB;
+      --blue-700: #1D4ED8;
+
+      --radius-md: 14px;
+      --shadow-sm: 0 1px 3px rgba(28, 25, 23, 0.06);
+      --shadow-md: 0 10px 26px rgba(28, 25, 23, 0.16);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.4;
+      overflow-x: hidden;
+      padding-bottom: 148px;
+    }
+
+    .app-shell {
+      max-width: 560px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg-page);
+      position: relative;
+    }
+
+    /* =========================================================================
+       2. STICKY TOP HEADER
+       ========================================================================= */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: linear-gradient(135deg, #78350F 0%, #92400E 55%, #B45309 100%);
+      color: #FFFFFF;
+      padding: 10px 12px;
+      box-shadow: 0 4px 12px rgba(120, 53, 15, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 10.5px;
+      color: #FDE68A;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .hdr-pill {
+      border-radius: 10px;
+      padding: 6px 8px;
+      min-height: 36px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .hdr-pill:active { transform: scale(0.95); }
+
+    .hdr-backup {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #fff;
+    }
+
+    .hdr-reset {
+      background: #E11D48;
+      border-color: #FDA4AF;
+      color: #fff;
+    }
+
+    .hdr-account {
+      background: rgba(28, 25, 23, 0.35);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #fff;
+    }
+
+    /* =========================================================================
+       3. AUTHENTICATION / LOGIN SCREEN
+       ========================================================================= */
+    .auth-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 18px 14px;
+      background: linear-gradient(180deg, #FFFBEB 0%, #FDFBF7 100%);
+    }
+
+    .auth-card {
+      background: #FFFFFF;
+      border: 1.5px solid #FCD34D;
+      border-radius: 20px;
+      padding: 20px 16px;
+      box-shadow: 0 12px 30px rgba(120, 53, 15, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .auth-hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .auth-logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #78350F, #D97706);
+      color: #fff;
+      font-size: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(120, 53, 15, 0.25);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-soft);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .auth-tab-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .auth-tab-btn.active {
+      background: #FFFFFF;
+      color: #78350F;
+      box-shadow: 0 1px 4px rgba(28, 25, 23, 0.1);
+    }
+
+    .alert-err {
+      background: var(--rose-50);
+      border: 1px solid #FECDD3;
+      color: var(--rose-700);
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .alert-ok {
+      background: var(--emerald-50);
+      border: 1px solid #A7F3D0;
+      color: var(--emerald-700);
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       4. CARDS, TYPOGRAPHY & CONTROLS
+       ========================================================================= */
+    .main-view {
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-amber {
+      background: var(--amber-50);
+      border: 1px solid var(--border-amber);
+      border-radius: var(--radius-md);
+      padding: 11px;
+    }
+
+    .flex-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .text-xs { font-size: 11px; }
+    .text-sm { font-size: 13px; }
+    .text-base { font-size: 15px; }
+    .text-lg { font-size: 17px; }
+    .text-xl { font-size: 21px; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .text-muted { color: var(--text-muted); }
+    .text-amber { color: var(--amber-800); }
+    .text-emerald { color: var(--emerald-700); }
+    .text-rose { color: var(--rose-600); }
+    .text-blue { color: var(--blue-600); }
+
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 10px 12px;
+      min-height: 44px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-family: inherit;
+      transition: transform 0.08s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-sm { padding: 6px 10px; min-height: 36px; font-size: 11.5px; border-radius: 9px; }
+    .btn-xs { padding: 4px 8px; min-height: 30px; font-size: 11px; border-radius: 8px; }
+    .btn-block { width: 100%; }
+
+    .btn-amber { background: var(--amber-600); color: #fff; }
+    .btn-amber-dark { background: var(--amber-800); color: #fff; }
+    .btn-emerald { background: var(--emerald-600); color: #fff; }
+    .btn-rose { background: var(--rose-600); color: #fff; }
+    .btn-blue { background: var(--blue-600); color: #fff; }
+    .btn-dark { background: #1C1917; color: #fff; }
+    .btn-whatsapp { background: #16A34A; color: #fff; }
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--text-main);
+      border: 1px solid #D6CFC4;
+    }
+
+    .btn-del {
+      background: var(--rose-50);
+      color: var(--rose-700);
+      border: 1px solid #FECDD3;
+      padding: 5px 8px;
+      min-height: 34px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .btn-del:active { background: var(--rose-600); color: #fff; }
+
+    .input, .select {
+      width: 100%;
+      padding: 9px 11px;
+      min-height: 42px;
+      border: 1px solid #D6CFC4;
+      border-radius: 11px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text-main);
+      outline: none;
+    }
+    .input:focus, .select:focus {
+      border-color: var(--amber-600);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14);
+    }
+
+    .label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+
+    /* =========================================================================
+       5. COUNTER MENU GRID, PILLS & HALF/FULL BUTTONS
+       ========================================================================= */
+    .cat-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .cat-strip::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      padding: 7px 12px;
+      min-height: 36px;
+      border-radius: 999px;
+      border: 1px solid #D6CFC4;
+      background: #fff;
+      color: #44403C;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .cat-pill.active {
+      background: var(--amber-800);
+      color: #fff;
+      border-color: var(--amber-800);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .menu-tile {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 106px;
+      box-shadow: var(--shadow-sm);
+    }
+    .menu-tile.in-cart {
+      border-color: var(--amber-600);
+      background: var(--amber-50);
+    }
+    .menu-tile.sold-out {
+      opacity: 0.52;
+      background: #F5F5F4;
+      pointer-events: none;
+    }
+
+    .tile-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--amber-700);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .tile-tap {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .hf-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      margin-top: 7px;
+    }
+
+    .hf-btn {
+      border: 1px solid #F59E0B;
+      background: #FFFBEB;
+      color: #92400E;
+      border-radius: 8px;
+      padding: 5px 3px;
+      min-height: 36px;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .hf-btn:active { background: #D97706; color: #fff; }
+
+    /* =========================================================================
+       6. TABLES, STATS & INLINE SVG CHARTS
+       ========================================================================= */
+    .tables-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .table-card {
+      background: #fff;
+      border: 1.5px solid #D6CFC4;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 140px;
+    }
+    .table-card.occupied {
+      background: #FFFBEB;
+      border-color: #F59E0B;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .stat-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 11px;
+    }
+
+    .chart-box {
+      width: 100%;
+      overflow: hidden;
+    }
+    .chart-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #E7E5E4;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    /* =========================================================================
+       7. STICKY CART BAR & 6-TAB BOTTOM NAVIGATION
+       ========================================================================= */
+    .sticky-cart-bar {
+      position: fixed;
+      bottom: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 94%;
+      max-width: 530px;
+      background: #1C1917;
+      color: #fff;
+      border-radius: 15px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: var(--shadow-md);
+      z-index: 35;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 560px;
+      height: 64px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      z-index: 40;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--text-muted);
+      font-size: 9.5px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 4px 1px;
+    }
+    .nav-item.active {
+      color: var(--amber-800);
+      background: var(--amber-50);
+      border-top: 2.5px solid var(--amber-600);
+    }
+    .nav-icon { font-size: 16px; line-height: 1; }
+
+    /* =========================================================================
+       8. MODALS & BOTTOM UNDO TOAST
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.6);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 10px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    @media (min-width: 540px) {
+      .modal-backdrop { align-items: center; }
+    }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-soft);
+    }
+
+    .modal-title { font-size: 15px; font-weight: 800; }
+
+    .modal-body {
+      padding: 13px 15px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-foot {
+      padding: 11px 15px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-soft);
+    }
+
+    .toast-wrap {
+      position: fixed;
+      bottom: 134px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 500px;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #1C1917;
+      color: #fff;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-md);
+      pointer-events: auto;
+    }
+    .toast.success { background: var(--emerald-700); }
+    .toast.danger { background: var(--rose-700); }
+
+    .toast-undo {
+      background: #FFFFFF;
+      color: #1C1917;
+      border: none;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- CLIENT AUTHENTICATION SCREEN -->
+  <div class="app-shell" id="auth-view" style="display:none;"></div>
+
+  <!-- MAIN POS APPLICATION SHELL -->
+  <div class="app-shell" id="pos-app-shell" style="display:none;">
+    <!-- STICKY TOP HEADER -->
+    <header class="top-header">
+      <div class="brand-wrap">
+        <div class="brand-icon">☕</div>
+        <div style="min-width:0;">
+          <div class="brand-title" id="hdr-hotel-name">ChaiKhata POS — Tea &amp; Snacks</div>
+          <div class="brand-sub">
+            <span id="hdr-storage-badge">🛡️ Saved</span>
+            <span>·</span>
+            <span id="hdr-galla-pill" style="cursor:pointer;" onclick="switchTab('stock')">Galla: ₹0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="hdr-pill hdr-backup" onclick="exportJsonBackup()" title="Download JSON Backup">
+          💾
+        </button>
+        <button class="hdr-pill hdr-reset" onclick="openResetHubModal()" title="Password-Protected Reset to Zero">
+          🔐 Reset 0
+        </button>
+        <button class="hdr-pill hdr-account" onclick="openAccountModal()" title="Account & Settings">
+          👤
+        </button>
+      </div>
+    </header>
+
+    <!-- BOTTOM TOAST WITH 5-SECOND UNDO -->
+    <div class="toast-wrap" id="toast-wrap"></div>
+
+    <!-- MAIN DYNAMIC TAB VIEW -->
+    <main class="main-view" id="main-view"></main>
+
+    <!-- STICKY COUNTER CART BAR -->
+    <div class="sticky-cart-bar" id="sticky-cart-bar" style="display:none;">
+      <div style="cursor:pointer;" onclick="openCartCheckoutModal()">
+        <div class="text-xs" style="color:#FDE68A;font-weight:700;" id="cart-bar-mode">Counter</div>
+        <div class="text-base font-extrabold" id="cart-bar-summary">0 Items · ₹0</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-rose btn-sm" onclick="clearCartWithUndo()">Clear</button>
+        <button class="btn btn-amber btn-sm" onclick="openCartCheckoutModal()">Checkout →</button>
+      </div>
+    </div>
+
+    <!-- 6-TAB BOTTOM MOBILE NAVIGATION -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="pos" onclick="switchTab('pos')">
+        <span class="nav-icon">🧾</span>
+        <span>Counter</span>
+      </button>
+      <button class="nav-item" data-tab="tables" onclick="switchTab('tables')">
+        <span class="nav-icon">🪑</span>
+        <span id="nav-tables-lbl">Tables</span>
+      </button>
+      <button class="nav-item" data-tab="khata" onclick="switchTab('khata')">
+        <span class="nav-icon">📒</span>
+        <span>Khata</span>
+      </button>
+      <button class="nav-item" data-tab="menu" onclick="switchTab('menu')">
+        <span class="nav-icon">🏷️</span>
+        <span>Rates</span>
+      </button>
+      <button class="nav-item" data-tab="stock" onclick="switchTab('stock')">
+        <span class="nav-icon">🥛</span>
+        <span>Stock</span>
+      </button>
+      <button class="nav-item" data-tab="reports" onclick="switchTab('reports')">
+        <span class="nav-icon">📊</span>
+        <span>Reports</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- UNIVERSAL IN-APP MODAL -->
+  <div class="modal-backdrop" id="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box" id="modal-box"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. MULTI-ACCOUNT PERSISTENT STORAGE (localStorage + IndexedDB + Persist)
+    // =========================================================================
+    const ACCOUNTS_REGISTRY_KEY = 'chaikhata_accounts_registry_v1';
+    const ACTIVE_SESSION_KEY = 'chaikhata_active_session_v1';
+    const SHOP_DATA_PREFIX = 'chaikhata_shop_data_v1_';
+    const IDB_NAME = 'ChaiKhataOffline_DB';
+    const IDB_STORE = 'shop_records';
+
+    const DEMO_EMAIL = 'demo@chaikhata.in';
+    const DEMO_PASSWORD = '1234';
+
+    let idbHandle = null;
+    let memoryFallback = {};
+    let currentAccount = null; // { email, hotelName, passwordHash }
+
+    function simplePasswordHash(str) {
+      // Deterministic lightweight hash for local multi-account isolation
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+    }
+
+    function initIndexedDB() {
+      return new Promise((resolve) => {
+        if (!window.indexedDB) return resolve(null);
+        try {
+          const req = window.indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = (ev) => {
+            const db = ev.target.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE);
+            }
+          };
+          req.onsuccess = (ev) => {
+            idbHandle = ev.target.result;
+            resolve(idbHandle);
+          };
+          req.onerror = () => resolve(null);
+        } catch (e) {
+          resolve(null);
+        }
+      });
+    }
+
+    function idbPut(key, valStr) {
+      if (!idbHandle) return;
+      try {
+        const tx = idbHandle.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(valStr, key);
+      } catch (e) {}
+    }
+
+    function idbGet(key) {
+      return new Promise((resolve) => {
+        if (!idbHandle) return resolve(null);
+        try {
+          const tx = idbHandle.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        } catch (e) {
+          resolve(null);
+        }
+      });
+    }
+
+    function storageSet(key, obj) {
+      const str = JSON.stringify(obj);
+      memoryFallback[key] = str;
+      try {
+        window.localStorage.setItem(key, str);
+      } catch (e) {}
+      idbPut(key, str);
+    }
+
+    async function storageGet(key) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      const idbRaw = await idbGet(key);
+      if (idbRaw) {
+        try {
+          return JSON.parse(idbRaw);
+        } catch (e) {}
+      }
+      if (memoryFallback[key]) {
+        try {
+          return JSON.parse(memoryFallback[key]);
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    async function requestPersistentBrowserStorage() {
+      const badge = document.getElementById('hdr-storage-badge');
+      try {
+        if (navigator.storage && navigator.storage.persist) {
+          const granted = await navigator.storage.persist();
+          if (badge) badge.textContent = granted ? '🛡️ Saved' : '💾 Saved';
+        }
+      } catch (e) {}
+    }
+
+    async function getAccountsRegistry() {
+      const reg = (await storageGet(ACCOUNTS_REGISTRY_KEY)) || {};
+      if (!reg[DEMO_EMAIL]) {
+        reg[DEMO_EMAIL] = {
+          email: DEMO_EMAIL,
+          hotelName: 'ChaiKhata Demo Tapri & Snacks',
+          passwordHash: simplePasswordHash(DEMO_PASSWORD),
+          isDemo: true,
+          createdAt: new Date().toISOString()
+        };
+        storageSet(ACCOUNTS_REGISTRY_KEY, reg);
+      }
+      return reg;
+    }
+
+    function saveAccountsRegistry(reg) {
+      storageSet(ACCOUNTS_REGISTRY_KEY, reg);
+    }
+
+    function getUserShopKey(email) {
+      return SHOP_DATA_PREFIX + email.toLowerCase().trim();
+    }
+
+    // =========================================================================
+    // 2. DATE HELPERS & INITIAL SEED DATA
+    // =========================================================================
+    function getLocalDateKey(isoStr) {
+      const d = isoStr ? new Date(isoStr) : new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getMonthKey(isoStr) {
+      return getLocalDateKey(isoStr).slice(0, 7);
+    }
+
+    function isoDaysAgo(daysAgo) {
+      const d = new Date();
+      d.setDate(d.getDate() - daysAgo);
+      return d.toISOString();
+    }
+
+    function isoMonthsAgo(monthsAgo, dayOfMonth = 14) {
+      const d = new Date();
+      d.setMonth(d.getMonth() - monthsAgo);
+      d.setDate(Math.min(28, dayOfMonth));
+      return d.toISOString();
+    }
+
+    function getDefaultMenu() {
+      return [
+        { id: 'm1', name: 'Cutting Chai', category: 'Tea & Coffee', pricingType: 'SINGLE', price: 10, halfPrice: 10, fullPrice: 15, active: true, emoji: '☕' },
+        { id: 'm2', name: 'Full Chai', category: 'Tea & Coffee', pricingType: 'SINGLE', price: 15, halfPrice: 10, fullPrice: 15, active: true, emoji: '🍵' },
+        { id: 'm3', name: 'Masala Chai', category: 'Tea & Coffee', pricingType: 'SINGLE', price: 20, halfPrice: 15, fullPrice: 20, active: true, emoji: '🫖' },
+        { id: 'm4', name: 'Adrak Chai', category: 'Tea & Coffee', pricingType: 'SINGLE', price: 20, halfPrice: 15, fullPrice: 20, active: true, emoji: '🌿' },
+        { id: 'm5', name: 'Vada Pav', category: 'Snacks', pricingType: 'SINGLE', price: 18, halfPrice: 18, fullPrice: 35, active: true, emoji: '🍔' },
+        { id: 'm6', name: 'Samosa', category: 'Snacks', pricingType: 'HALF_FULL', price: 18, halfPrice: 18, fullPrice: 35, active: true, emoji: '🥟' },
+        { id: 'm7', name: 'Kanda Bhajiya', category: 'Snacks', pricingType: 'HALF_FULL', price: 25, halfPrice: 25, fullPrice: 45, active: true, emoji: '🧅' },
+        { id: 'm8', name: 'Poha', category: 'Snacks', pricingType: 'HALF_FULL', price: 20, halfPrice: 20, fullPrice: 30, active: true, emoji: '🍚' },
+        { id: 'm9', name: 'Upma', category: 'Snacks', pricingType: 'SINGLE', price: 25, halfPrice: 20, fullPrice: 25, active: true, emoji: '🥣' },
+        { id: 'm10', name: 'Misal Pav', category: 'Snacks', pricingType: 'SINGLE', price: 60, halfPrice: 40, fullPrice: 60, active: true, emoji: '🍛' },
+        { id: 'm11', name: 'Bun Maska', category: 'Bakery', pricingType: 'SINGLE', price: 25, halfPrice: 15, fullPrice: 25, active: true, emoji: '🥐' },
+        { id: 'm12', name: 'Biscuits / Khari', category: 'Bakery', pricingType: 'SINGLE', price: 10, halfPrice: 10, fullPrice: 20, active: true, emoji: '🍪' }
+      ];
+    }
+
+    function getDefaultKitchenStock(emptyQty = false) {
+      return [
+        { id: 's1', name: 'Milk (Doodh)', unit: 'L', qty: emptyQty ? 0 : 18, minQty: 5 },
+        { id: 's2', name: 'Chai Patti', unit: 'kg', qty: emptyQty ? 0 : 4, minQty: 1 },
+        { id: 's3', name: 'Sugar', unit: 'kg', qty: emptyQty ? 0 : 10, minQty: 2 },
+        { id: 's4', name: 'Cooking Oil', unit: 'L', qty: emptyQty ? 0 : 8, minQty: 2 },
+        { id: 's5', name: 'Besan', unit: 'kg', qty: emptyQty ? 0 : 5, minQty: 1.5 },
+        { id: 's6', name: 'Pav Ladi', unit: 'packs', qty: emptyQty ? 0 : 12, minQty: 3 },
+        { id: 's7', name: 'Paper Cups', unit: 'pcs', qty: emptyQty ? 0 : 450, minQty: 100 }
+      ];
+    }
+
+    function buildBlankState(hotelName) {
+      return {
+        settings: {
+          hotelName: hotelName || 'My Tea & Snacks Hotel',
+          upiId: 'chaikhata@upi',
+          parcelCharge: 5,
+          openingCash: 0
+        },
+        menu: getDefaultMenu(),
+        openOrders: {},
+        khataCustomers: [],
+        kitchenStock: getDefaultKitchenStock(false),
+        bills: [],
+        cashbook: []
+      };
+    }
+
+    function buildDemoSeedState(hotelName) {
+      const today = new Date().toISOString();
+      const yest = isoDaysAgo(1);
+      const day3 = isoDaysAgo(3);
+      const lastMonth = isoMonthsAgo(1, 14);
+      const twoMonthsAgo = isoMonthsAgo(2, 18);
+
+      return {
+        settings: {
+          hotelName: hotelName || 'ChaiKhata Demo Tapri & Snacks',
+          upiId: 'chaikhata@upi',
+          parcelCharge: 5,
+          openingCash: 500
+        },
+        menu: getDefaultMenu(),
+        openOrders: {
+          'Table 2': {
+            startedAt: Date.now() - 9 * 60000,
+            items: [
+              { cartKey: 'm1-SINGLE', menuId: 'm1', name: 'Cutting Chai', variant: 'Single', price: 10, qty: 2 },
+              { cartKey: 'm5-SINGLE', menuId: 'm5', name: 'Vada Pav', variant: 'Single', price: 18, qty: 2 }
+            ]
+          },
+          'Table 4': {
+            startedAt: Date.now() - 4 * 60000,
+            items: [
+              { cartKey: 'm10-SINGLE', menuId: 'm10', name: 'Misal Pav', variant: 'Single', price: 60, qty: 1 },
+              { cartKey: 'm3-SINGLE', menuId: 'm3', name: 'Masala Chai', variant: 'Single', price: 20, qty: 1 }
+            ]
+          }
+        },
+        khataCustomers: [
+          {
+            id: 'c1',
+            name: 'Rajesh Mobile Shop',
+            phone: '9822011223',
+            balance: 116,
+            entries: [
+              { id: 'ke1', date: today, type: 'GAVE', text: '5x Cutting Chai + 2x Vada Pav', amount: 86 },
+              { id: 'ke2', date: yest, type: 'GAVE', text: '3x Cutting Chai', amount: 30 }
+            ]
+          },
+          {
+            id: 'c2',
+            name: 'City Medical Staff',
+            phone: '9850044556',
+            balance: 120,
+            entries: [
+              { id: 'ke3', date: today, type: 'GAVE', text: '6x Adrak Chai', amount: 120 }
+            ]
+          },
+          {
+            id: 'c3',
+            name: 'Sai Hardware',
+            phone: '9765077889',
+            balance: 75,
+            entries: [
+              { id: 'ke4', date: today, type: 'GAVE', text: '5x Cutting Chai + 1x Bun Maska', amount: 75 }
+            ]
+          }
+        ],
+        kitchenStock: getDefaultKitchenStock(false),
+        bills: [
+          {
+            id: 'BILL-101',
+            date: today,
+            channel: 'Counter',
+            tableName: 'Counter',
+            customerName: 'Counter Guest',
+            items: [
+              { menuId: 'm1', name: 'Cutting Chai', variant: 'Single', price: 10, qty: 6 },
+              { menuId: 'm5', name: 'Vada Pav', variant: 'Single', price: 18, qty: 4 }
+            ],
+            parcelFee: 0,
+            total: 132,
+            cashPaid: 132,
+            upiPaid: 0,
+            khataPaid: 0
+          },
+          {
+            id: 'BILL-102',
+            date: today,
+            channel: 'Parcel',
+            tableName: 'Counter',
+            customerName: 'Parcel Guest',
+            items: [
+              { menuId: 'm10', name: 'Misal Pav', variant: 'Single', price: 60, qty: 2 },
+              { menuId: 'm7', name: 'Kanda Bhajiya (Full)', variant: 'Full', price: 45, qty: 1 }
+            ],
+            parcelFee: 5,
+            total: 170,
+            cashPaid: 0,
+            upiPaid: 170,
+            khataPaid: 0
+          },
+          {
+            id: 'BILL-103',
+            date: yest,
+            channel: 'Dine-In',
+            tableName: 'Table 1',
+            customerName: 'Table 1 Guest',
+            items: [
+              { menuId: 'm3', name: 'Masala Chai', variant: 'Single', price: 20, qty: 4 },
+              { menuId: 'm6', name: 'Samosa (Plate)', variant: 'Full', price: 35, qty: 3 }
+            ],
+            parcelFee: 0,
+            total: 185,
+            cashPaid: 100,
+            upiPaid: 85,
+            khataPaid: 0
+          },
+          {
+            id: 'BILL-104',
+            date: day3,
+            channel: 'Counter',
+            tableName: 'Counter',
+            customerName: 'Regular Guest',
+            items: [
+              { menuId: 'm8', name: 'Poha (Full)', variant: 'Full', price: 30, qty: 4 },
+              { menuId: 'm2', name: 'Full Chai', variant: 'Single', price: 15, qty: 4 }
+            ],
+            parcelFee: 0,
+            total: 180,
+            cashPaid: 180,
+            upiPaid: 0,
+            khataPaid: 0
+          },
+          {
+            id: 'BILL-105',
+            date: lastMonth,
+            channel: 'Counter',
+            tableName: 'Counter',
+            customerName: 'Monthly Summary',
+            items: [
+              { menuId: 'm1', name: 'Cutting Chai', variant: 'Single', price: 10, qty: 35 },
+              { menuId: 'm5', name: 'Vada Pav', variant: 'Single', price: 18, qty: 20 }
+            ],
+            parcelFee: 0,
+            total: 710,
+            cashPaid: 450,
+            upiPaid: 260,
+            khataPaid: 0
+          },
+          {
+            id: 'BILL-106',
+            date: twoMonthsAgo,
+            channel: 'Dine-In',
+            tableName: 'Table 3',
+            customerName: 'Monthly Summary',
+            items: [
+              { menuId: 'm10', name: 'Misal Pav', variant: 'Single', price: 60, qty: 10 }
+            ],
+            parcelFee: 0,
+            total: 600,
+            cashPaid: 350,
+            upiPaid: 250,
+            khataPaid: 0
+          }
+        ],
+        cashbook: [
+          { id: 'cb1', date: today, type: 'IN', category: 'Counter Sale (BILL-101)', note: '6x Cutting Chai, 4x Vada Pav', amount: 132, mode: 'CASH', billId: 'BILL-101' },
+          { id: 'cb2', date: today, type: 'IN', category: 'UPI Sale (BILL-102)', note: '2x Misal Pav, 1x Kanda Bhajiya', amount: 170, mode: 'UPI', billId: 'BILL-102' },
+          { id: 'cb3', date: today, type: 'OUT', category: 'Milk', note: 'Morning 6L dairy milk', amount: 330, mode: 'CASH' },
+          { id: 'cb4', date: yest, type: 'IN', category: 'Dine-In Sale (BILL-103)', note: 'Cash split', amount: 100, mode: 'CASH', billId: 'BILL-103' },
+          { id: 'cb5', date: yest, type: 'IN', category: 'Dine-In Sale (BILL-103)', note: 'UPI split', amount: 85, mode: 'UPI', billId: 'BILL-103' },
+          { id: 'cb6', date: day3, type: 'IN', category: 'Counter Sale (BILL-104)', note: '4x Poha, 4x Full Chai', amount: 180, mode: 'CASH', billId: 'BILL-104' },
+          { id: 'cb7', date: lastMonth, type: 'IN', category: 'Sale (BILL-105)', note: 'Cash', amount: 450, mode: 'CASH', billId: 'BILL-105' },
+          { id: 'cb8', date: lastMonth, type: 'IN', category: 'Sale (BILL-105)', note: 'UPI', amount: 260, mode: 'UPI', billId: 'BILL-105' },
+          { id: 'cb9', date: lastMonth, type: 'OUT', category: 'Gas Cylinder', note: 'Commercial refill', amount: 220, mode: 'CASH' },
+          { id: 'cb10', date: twoMonthsAgo, type: 'IN', category: 'Sale (BILL-106)', note: 'Cash', amount: 350, mode: 'CASH', billId: 'BILL-106' },
+          { id: 'cb11', date: twoMonthsAgo, type: 'IN', category: 'Sale (BILL-106)', note: 'UPI', amount: 250, mode: 'UPI', billId: 'BILL-106' },
+          { id: 'cb12', date: twoMonthsAgo, type: 'OUT', category: 'Vegetables', note: 'Onions, potatoes & spices', amount: 160, mode: 'CASH' }
+        ]
+      };
+    }
+
+    // =========================================================================
+    // 3. APPLICATION STATE & HELPERS
+    // =========================================================================
+    let state = buildDemoSeedState();
+    let activeTab = 'pos';
+    let posCategory = 'All';
+    let posSearch = '';
+    let activeCart = [];
+    let currentOrderTarget = 'Counter'; // 'Counter' | 'Table 1'..'Table 6'
+    let parcelEnabled = false;
+
+    let expandedKhataId = null;
+    let menuCategoryFilter = 'All';
+    let menuSearchFilter = '';
+    let editorPricingType = 'SINGLE';
+
+    let reportPeriod = 'MONTH'; // 'TODAY' | 'YESTERDAY' | '7DAYS' | 'MONTH' | 'LAST_MONTH' | 'ALL' | 'CUSTOM_MONTH'
+    let reportSelectedMonth = getMonthKey(new Date().toISOString());
+
+    let authTab = 'LOGIN'; // 'LOGIN' | 'REGISTER'
+    let authError = '';
+    let authSuccess = '';
+
+    let undoSnapshot = null;
+    let toastTimeout = null;
+
+    function saveState() {
+      if (!currentAccount) return;
+      storageSet(getUserShopKey(currentAccount.email), state);
+      updateHeaderAndCartBar();
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function inr(num) {
+      const val = Number(num) || 0;
+      return '₹' + val.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    }
+
+    function fmtTime(iso) {
+      try {
+        const d = new Date(iso);
+        return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }) + ' ' +
+          d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      } catch (e) {
+        return 'Today';
+      }
+    }
+
+    function getQuickChaiPrice() {
+      const item = state.menu.find(m => m.name.toLowerCase().includes('cutting')) ||
+        state.menu.find(m => m.category === 'Tea & Coffee') ||
+        state.menu[0];
+      if (!item) return 10;
+      return item.pricingType === 'HALF_FULL' ? Number(item.halfPrice || item.price) : Number(item.price || 10);
+    }
+
+    // =========================================================================
+    // 4. TOAST WITH 5-SECOND UNDO & UNIVERSAL MODAL
+    // =========================================================================
+    function captureUndo(label) {
+      undoSnapshot = {
+        label,
+        stateStr: JSON.stringify(state),
+        cartStr: JSON.stringify(activeCart),
+        target: currentOrderTarget,
+        parcel: parcelEnabled
+      };
+    }
+
+    function executeUndo() {
+      if (!undoSnapshot) return;
+      state = JSON.parse(undoSnapshot.stateStr);
+      activeCart = JSON.parse(undoSnapshot.cartStr);
+      currentOrderTarget = undoSnapshot.target;
+      parcelEnabled = undoSnapshot.parcel;
+      const lbl = undoSnapshot.label;
+      undoSnapshot = null;
+      saveState();
+      renderApp();
+      showToast(`Restored: ${lbl}`, 'success', false);
+    }
+
+    function showToast(msg, type = 'success', allowUndo = false) {
+      const wrap = document.getElementById('toast-wrap');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+
+      const txt = document.createElement('span');
+      txt.textContent = msg;
+      txt.style.flex = '1';
+      el.appendChild(txt);
+
+      if (allowUndo && undoSnapshot) {
+        const btn = document.createElement('button');
+        btn.className = 'toast-undo';
+        btn.textContent = '↩ Undo';
+        btn.onclick = () => executeUndo();
+        el.appendChild(btn);
+      }
+
+      wrap.appendChild(el);
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.remove();
+        if (allowUndo) undoSnapshot = null;
+      }, allowUndo ? 5000 : 2500);
+    }
+
+    function openModal(html) {
+      document.getElementById('modal-box').innerHTML = html;
+      document.getElementById('modal-backdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('open');
+    }
+
+    function openConfirmModal({ title, body, confirmText = 'Confirm', btnClass = 'btn-rose', onConfirm }) {
+      window._modalConfirmFn = () => {
+        closeModal();
+        onConfirm();
+      };
+      openModal(`
+        <div class="modal-head">
+          <div class="modal-title text-rose">${escapeHtml(title)}</div>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
+        </div>
+        <div class="modal-body">
+          <p class="text-sm" style="color:#44403C;line-height:1.5;">${escapeHtml(body)}</p>
+        </div>
+        <div class="modal-foot" style="display:grid;grid-template-columns:1fr 1.2fr;gap:8px;">
+          <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+          <button class="btn ${btnClass}" onclick="window._modalConfirmFn()">${escapeHtml(confirmText)}</button>
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // 5. CLIENT ACCOUNT LOGIN / REGISTER / INSTANT DEMO LOGIN
+    // =========================================================================
+    function renderAuthScreen() {
+      document.getElementById('pos-app-shell').style.display = 'none';
+      const authView = document.getElementById('auth-view');
+      authView.style.display = 'block';
+
+      authView.innerHTML = `
+        <div class="auth-screen">
+          <div class="auth-card">
+            <div class="auth-hero">
+              <div class="auth-logo">☕</div>
+              <h1 style="font-size:21px;font-weight:800;color:#78350F;">ChaiKhata POS</h1>
+              <p class="text-xs text-muted">Tea &amp; Snacks Hotel Billing, Tables, Khata &amp; Reports</p>
+            </div>
+
+            <div class="auth-tabs">
+              <button type="button" class="auth-tab-btn ${authTab === 'LOGIN' ? 'active' : ''}" onclick="switchAuthTab('LOGIN')">
+                🔑 Client Sign In
+              </button>
+              <button type="button" class="auth-tab-btn ${authTab === 'REGISTER' ? 'active' : ''}" onclick="switchAuthTab('REGISTER')">
+                ✨ Create Account
+              </button>
+            </div>
+
+            ${authError ? `<div class="alert-err">⚠️ ${escapeHtml(authError)}</div>` : ''}
+            ${authSuccess ? `<div class="alert-ok">✅ ${escapeHtml(authSuccess)}</div>` : ''}
+
+            ${authTab === 'LOGIN' ? `
+              <form onsubmit="handleLoginSubmit(event)" style="display:flex;flex-direction:column;gap:10px;">
+                <div>
+                  <label class="label">Client Email ID</label>
+                  <input type="email" name="email" class="input" required placeholder="hotelowner@gmail.com" autocomplete="email" />
+                </div>
+                <div>
+                  <label class="label">Account Password</label>
+                  <input type="password" name="password" class="input" required placeholder="Enter password" autocomplete="current-password" />
+                </div>
+                <button type="submit" class="btn btn-amber-dark btn-block">🚀 Sign In to Shop POS</button>
+              </form>
+
+              <div style="border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:6px;">
+                <button type="button" class="btn btn-emerald btn-block" onclick="handleInstantDemoLogin()">
+                  ⚡ Instant Demo Login (Pre-Loaded Hotel Data)
+                </button>
+                <div class="text-xs text-muted" style="text-align:center;">
+                  Demo ID: <strong>${DEMO_EMAIL}</strong> · Reset Password: <strong>${DEMO_PASSWORD}</strong>
+                </div>
+              </div>
+            ` : `
+              <form onsubmit="handleRegisterSubmit(event)" style="display:flex;flex-direction:column;gap:10px;">
+                <div>
+                  <label class="label">Hotel / Tapri / Café Name</label>
+                  <input type="text" name="hotelName" class="input" required placeholder="e.g. Shree Krishna Amruttulya" />
+                </div>
+                <div>
+                  <label class="label">Owner Email ID</label>
+                  <input type="email" name="email" class="input" required placeholder="youremail@gmail.com" autocomplete="email" />
+                </div>
+                <div>
+                  <label class="label">Create Password (Min 4 characters)</label>
+                  <input type="password" name="password" class="input" required minlength="4" placeholder="Create password" autocomplete="new-password" />
+                </div>
+                <div>
+                  <label class="label">Confirm Password</label>
+                  <input type="password" name="confirmPassword" class="input" required minlength="4" placeholder="Re-enter password" autocomplete="new-password" />
+                </div>
+                <button type="submit" class="btn btn-emerald btn-block">✅ Create Account &amp; Start POS</button>
+              </form>
+            `}
+
+            <div class="card-amber" style="padding:9px 11px;">
+              <div class="text-xs font-extrabold text-amber">🔐 Isolated Shop Storage &amp; Password Protection</div>
+              <div class="text-xs text-muted" style="margin-top:2px;">
+                Each email ID stores its own separate bills, menu rates, khata, and stock offline on this device. Your password is required before clearing or resetting data to zero.
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function switchAuthTab(tab) {
+      authTab = tab;
+      authError = '';
+      authSuccess = '';
+      renderAuthScreen();
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const email = String(fd.get('email') || '').toLowerCase().trim();
+      const password = String(fd.get('password') || '');
+
+      const reg = await getAccountsRegistry();
+      const acct = reg[email];
+      if (!acct) {
+        authError = 'No account found with this email ID. Please create an account first.';
+        renderAuthScreen();
+        return;
+      }
+      if (acct.passwordHash !== simplePasswordHash(password)) {
+        authError = 'Incorrect password. Please try again.';
+        renderAuthScreen();
+        return;
+      }
+
+      await signInAccount(acct);
+    }
+
+    async function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const hotelName = String(fd.get('hotelName') || '').trim();
+      const email = String(fd.get('email') || '').toLowerCase().trim();
+      const password = String(fd.get('password') || '');
+      const confirmPassword = String(fd.get('confirmPassword') || '');
+
+      if (password !== confirmPassword) {
+        authError = 'Passwords do not match. Please enter the same password twice.';
+        renderAuthScreen();
+        return;
+      }
+
+      const reg = await getAccountsRegistry();
+      if (reg[email]) {
+        authError = 'This email ID is already registered. Please sign in.';
+        renderAuthScreen();
+        return;
+      }
+
+      const newAcct = {
+        email,
+        hotelName: hotelName || 'My Tea & Snacks Hotel',
+        passwordHash: simplePasswordHash(password),
+        isDemo: false,
+        createdAt: new Date().toISOString()
+      };
+      reg[email] = newAcct;
+      saveAccountsRegistry(reg);
+
+      const initialShopData = buildBlankState(newAcct.hotelName);
+      storageSet(getUserShopKey(email), initialShopData);
+      await signInAccount(newAcct);
+      showToast(`Welcome ${newAcct.hotelName}!`);
+    }
+
+    async function handleInstantDemoLogin() {
+      const reg = await getAccountsRegistry();
+      const demoAcct = reg[DEMO_EMAIL];
+      const existing = await storageGet(getUserShopKey(DEMO_EMAIL));
+      if (!existing) {
+        storageSet(getUserShopKey(DEMO_EMAIL), buildDemoSeedState(demoAcct.hotelName));
+      }
+      await signInAccount(demoAcct);
+      showToast('Signed in with Demo Hotel Data!');
+    }
+
+    async function signInAccount(acct) {
+      currentAccount = acct;
+      storageSet(ACTIVE_SESSION_KEY, { email: acct.email });
+
+      const savedShop = await storageGet(getUserShopKey(acct.email));
+      if (savedShop && savedShop.menu && savedShop.settings) {
+        state = savedShop;
+      } else {
+        state = acct.isDemo ? buildDemoSeedState(acct.hotelName) : buildBlankState(acct.hotelName);
+        storageSet(getUserShopKey(acct.email), state);
+      }
+
+      activeCart = [];
+      currentOrderTarget = 'Counter';
+      parcelEnabled = false;
+      authError = '';
+      authSuccess = '';
+
+      document.getElementById('auth-view').style.display = 'none';
+      document.getElementById('pos-app-shell').style.display = 'block';
+      requestPersistentBrowserStorage();
+      switchTab('pos');
+    }
+
+    function logoutCurrentAccount() {
+      currentAccount = null;
+      storageSet(ACTIVE_SESSION_KEY, null);
+      activeCart = [];
+      currentOrderTarget = 'Counter';
+      parcelEnabled = false;
+      closeModal();
+      renderAuthScreen();
+    }
+
+    // =========================================================================
+    // 6. HEADER & NAVIGATION
+    // =========================================================================
+    function updateHeaderAndCartBar() {
+      const hotelEl = document.getElementById('hdr-hotel-name');
+      if (hotelEl) hotelEl.textContent = state.settings.hotelName;
+
+      const opening = Number(state.settings.openingCash || 0);
+      const cashIn = state.cashbook.filter(e => e.type === 'IN' && e.mode === 'CASH').reduce((s, e) => s + Number(e.amount || 0), 0);
+      const cashOut = state.cashbook.filter(e => e.type === 'OUT' && e.mode === 'CASH').reduce((s, e) => s + Number(e.amount || 0), 0);
+      const gallaEl = document.getElementById('hdr-galla-pill');
+      if (gallaEl) gallaEl.textContent = `Galla: ${inr(opening + cashIn - cashOut)}`;
+
+      const busyTables = Object.keys(state.openOrders).length;
+      const tblNav = document.getElementById('nav-tables-lbl');
+      if (tblNav) tblNav.textContent = busyTables > 0 ? `Tables (${busyTables})` : 'Tables';
+
+      const cartBar = document.getElementById('sticky-cart-bar');
+      if (!cartBar) return;
+      const totalQty = activeCart.reduce((s, i) => s + i.qty, 0);
+      if (activeTab === 'pos' && totalQty > 0) {
+        const sub = activeCart.reduce((s, i) => s + i.price * i.qty, 0);
+        const total = sub + (parcelEnabled ? Number(state.settings.parcelCharge || 0) : 0);
+        document.getElementById('cart-bar-mode').textContent = `${currentOrderTarget}${parcelEnabled ? ' + Parcel' : ''}`;
+        document.getElementById('cart-bar-summary').textContent = `${totalQty} Item${totalQty > 1 ? 's' : ''} · ${inr(total)}`;
+        cartBar.style.display = 'flex';
+      } else {
+        cartBar.style.display = 'none';
+      }
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      expandedKhataId = null;
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      renderApp();
+    }
+
+    function renderApp() {
+      updateHeaderAndCartBar();
+      const view = document.getElementById('main-view');
+      if (activeTab === 'pos') view.innerHTML = renderPosTab();
+      else if (activeTab === 'tables') view.innerHTML = renderTablesTab();
+      else if (activeTab === 'khata') view.innerHTML = renderKhataTab();
+      else if (activeTab === 'menu') view.innerHTML = renderMenuRatesTab();
+      else if (activeTab === 'stock') view.innerHTML = renderStockTab();
+      else if (activeTab === 'reports') view.innerHTML = renderReportsTab();
+    }
+
+    // =========================================================================
+    // 7. TAB 1: COUNTER POS
+    // =========================================================================
+    function renderPosTab() {
+      const cats = ['All', 'Tea & Coffee', 'Snacks', 'Bakery'];
+      const cartQty = activeCart.reduce((s, i) => s + i.qty, 0);
+      const recentBills = state.bills.slice().reverse().slice(0, 5);
+
+      const items = state.menu.filter(m => {
+        const okCat = posCategory === 'All' || m.category === posCategory;
+        const okSearch = !posSearch || m.name.toLowerCase().includes(posSearch.toLowerCase());
+        return okCat && okSearch;
+      });
+
+      return `
+        <!-- Order Mode: Counter / Parcel / Table 1-6 -->
+        <div class="card" style="padding:10px;">
+          <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:7px;">
+            <div>
+              <label class="label">Order Destination</label>
+              <select class="select" onchange="changeOrderTarget(this.value)">
+                <option value="Counter" ${currentOrderTarget === 'Counter' ? 'selected' : ''}>Counter (Direct)</option>
+                ${['Table 1', 'Table 2', 'Table 3', 'Table 4', 'Table 5', 'Table 6'].map(t => `
+                  <option value="${t}" ${currentOrderTarget === t ? 'selected' : ''}>
+                    ${t} ${state.openOrders[t] ? '(Running)' : ''}
+                  </option>
+                `).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="label">Packaging</label>
+              <button type="button" class="btn btn-block ${parcelEnabled ? 'btn-amber' : 'btn-outline'}" onclick="toggleParcelMode()">
+                ${parcelEnabled ? `🛍️ Parcel (+${inr(state.settings.parcelCharge)})` : '🍽️ Dine / Cup'}
+              </button>
+            </div>
+          </div>
+
+          ${cartQty > 0 ? `
+            <div class="flex-between" style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);">
+              <span class="text-xs font-extrabold text-amber">Active Cart: ${cartQty} item(s)</span>
+              <button class="btn-del" onclick="clearCartWithUndo()">🗑️ Clear Cart</button>
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- Search & Category Filter -->
+        <input type="search" class="input" placeholder="🔍 Search Chai, Vada Pav, Samosa, Poha..." value="${escapeHtml(posSearch)}" oninput="posSearch=this.value; renderApp();" />
+
+        <div class="cat-strip">
+          ${cats.map(c => `
+            <button class="cat-pill ${posCategory === c ? 'active' : ''}" onclick="posCategory='${c}'; renderApp();">${c}</button>
+          `).join('')}
+        </div>
+
+        <!-- 1-Tap Menu Grid -->
+        <div class="menu-grid">
+          ${items.map(item => {
+            const qtyInCart = activeCart.filter(c => c.menuId === item.id).reduce((s, c) => s + c.qty, 0);
+            const isHalfFull = item.pricingType === 'HALF_FULL';
+            const isSoldOut = item.active === false;
+
+            if (isHalfFull) {
+              return `
+                <div class="menu-tile ${qtyInCart > 0 ? 'in-cart' : ''} ${isSoldOut ? 'sold-out' : ''}">
+                  ${qtyInCart > 0 ? `<span class="tile-badge">${qtyInCart}</span>` : ''}
+                  <div>
+                    <div style="font-size:20px;">${item.emoji || '🍽️'}</div>
+                    <div class="font-extrabold text-sm" style="margin-top:2px;">${escapeHtml(item.name)}</div>
+                    <div class="text-xs text-muted">${isSoldOut ? 'Sold Out' : escapeHtml(item.category)}</div>
+                  </div>
+                  <div class="hf-row">
+                    <button type="button" class="hf-btn" onclick="addCartItem('${item.id}', 'Half')">
+                      Half ${inr(item.halfPrice)}
+                    </button>
+                    <button type="button" class="hf-btn" onclick="addCartItem('${item.id}', 'Full')">
+                      Full ${inr(item.fullPrice)}
+                    </button>
+                  </div>
+                </div>
+              `;
+            }
+
+            return `
+              <div class="menu-tile ${qtyInCart > 0 ? 'in-cart' : ''} ${isSoldOut ? 'sold-out' : ''}">
+                ${qtyInCart > 0 ? `<span class="tile-badge">${qtyInCart}</span>` : ''}
+                <div class="tile-tap" onclick="addCartItem('${item.id}', 'Single')">
+                  <div>
+                    <div style="font-size:20px;">${item.emoji || '☕'}</div>
+                    <div class="font-extrabold text-sm" style="margin-top:2px;">${escapeHtml(item.name)}</div>
+                    <div class="text-xs text-muted">${isSoldOut ? 'Sold Out' : escapeHtml(item.category)}</div>
+                  </div>
+                  <div class="font-extrabold text-base text-amber" style="margin-top:6px;">
+                    ${inr(item.price)}
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Recent Completed Bills with 1-Tap Delete + 5s Undo -->
+        ${recentBills.length > 0 ? `
+          <div class="card" style="padding:10px;">
+            <div class="flex-between" style="margin-bottom:7px;">
+              <span class="text-xs font-extrabold text-muted" style="text-transform:uppercase;">Recent Bills (Tap 🗑️ to Undo Mistake)</span>
+              <button class="btn btn-outline btn-xs" onclick="switchTab('reports')">All Bills (${state.bills.length})</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              ${recentBills.map(b => `
+                <div class="flex-between" style="padding:7px 9px;background:var(--bg-soft);border-radius:10px;border:1px solid var(--border);">
+                  <div style="min-width:0;flex:1;">
+                    <div class="text-xs font-extrabold">
+                      ${escapeHtml(b.id)} · ${escapeHtml(b.channel)} · <span class="text-emerald">${inr(b.total)}</span>
+                    </div>
+                    <div class="text-xs text-muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                      ${b.items.map(i => `${i.qty}x ${i.name}`).join(', ')}
+                    </div>
+                  </div>
+                  <button class="btn-del" onclick="confirmDeleteBill('${b.id}')" title="Delete Bill">🗑️</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function addCartItem(menuId, variant) {
+      const item = state.menu.find(m => m.id === menuId);
+      if (!item || item.active === false) return;
+
+      let price = Number(item.price || 0);
+      let label = item.name;
+      if (variant === 'Half') {
+        price = Number(item.halfPrice || item.price);
+        label = `${item.name} (Half)`;
+      } else if (variant === 'Full') {
+        price = Number(item.fullPrice || item.price);
+        label = `${item.name} (${item.name === 'Samosa' ? 'Plate' : 'Full'})`;
+      }
+
+      const cartKey = `${menuId}-${variant}`;
+      const existing = activeCart.find(c => c.cartKey === cartKey);
+      if (existing) existing.qty += 1;
+      else activeCart.push({ cartKey, menuId, name: label, variant, price, qty: 1 });
+
+      updateHeaderAndCartBar();
+      renderApp();
+    }
+
+    function toggleParcelMode() {
+      parcelEnabled = !parcelEnabled;
+      updateHeaderAndCartBar();
+      renderApp();
+    }
+
+    function changeOrderTarget(target) {
+      currentOrderTarget = target;
+      if (target !== 'Counter' && state.openOrders[target]) {
+        activeCart = JSON.parse(JSON.stringify(state.openOrders[target].items));
+      }
+      updateHeaderAndCartBar();
+      renderApp();
+    }
+
+    function clearCartWithUndo() {
+      if (activeCart.length === 0) return;
+      captureUndo('Cleared Counter Cart');
+      activeCart = [];
+      closeModal();
+      renderApp();
+      showToast('Cart cleared', 'success', true);
+    }
+
+    function openCartCheckoutModal() {
+      if (activeCart.length === 0) return;
+      const subTotal = activeCart.reduce((s, i) => s + i.price * i.qty, 0);
+      const parcelFee = parcelEnabled ? Number(state.settings.parcelCharge || 0) : 0;
+      const grandTotal = subTotal + parcelFee;
+
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <div class="modal-title">🧾 Checkout · ${escapeHtml(currentOrderTarget)}</div>
+            <div class="text-xs text-muted">Adjust quantities, park on table, or complete bill</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            ${activeCart.map((c, idx) => `
+              <div class="flex-between" style="padding:7px 9px;background:var(--bg-soft);border-radius:10px;border:1px solid var(--border);">
+                <div style="min-width:0;flex:1;">
+                  <div class="text-sm font-bold">${escapeHtml(c.name)}</div>
+                  <div class="text-xs text-muted">${inr(c.price)} each</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <button class="btn btn-outline btn-xs" onclick="adjustCartQty(${idx}, -1)">-</button>
+                  <span class="font-extrabold text-sm">${c.qty}</span>
+                  <button class="btn btn-outline btn-xs" onclick="adjustCartQty(${idx}, 1)">+</button>
+                  <span class="font-extrabold text-sm" style="min-width:50px;text-align:right;">${inr(c.price * c.qty)}</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="card-amber">
+            <div class="flex-between text-xs">
+              <span>Items Subtotal</span>
+              <span class="font-bold">${inr(subTotal)}</span>
+            </div>
+            ${parcelFee > 0 ? `
+              <div class="flex-between text-xs" style="margin-top:3px;">
+                <span>Parcel Packaging</span>
+                <span class="font-bold">+${inr(parcelFee)}</span>
+              </div>
+            ` : ''}
+            <div class="flex-between text-lg font-extrabold" style="margin-top:6px;padding-top:6px;border-top:1px dashed #F59E0B;">
+              <span>Grand Total</span>
+              <span class="text-amber">${inr(grandTotal)}</span>
+            </div>
+          </div>
+
+          <!-- Quick Cash Change Calculator -->
+          <div>
+            <label class="label">Cash Tendered (Change Calculator)</label>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">
+              ${[grandTotal, 20, 50, 100, 200, 500].filter((v, i, a) => v >= grandTotal && a.indexOf(v) === i).slice(0, 5).map(amt => `
+                <button type="button" class="btn btn-outline btn-xs" onclick="document.getElementById('cash-given-inp').value=${amt}; updateChangeDisplay(${grandTotal});">
+                  ${inr(amt)}
+                </button>
+              `).join('')}
+            </div>
+            <div class="flex-between">
+              <input type="number" id="cash-given-inp" class="input" style="max-width:140px;" placeholder="Cash given" oninput="updateChangeDisplay(${grandTotal})" />
+              <div class="text-sm font-extrabold text-emerald" id="change-return-lbl">Change: ₹0</div>
+            </div>
+          </div>
+
+          <!-- Payment Mode Selection -->
+          <div>
+            <label class="label">Payment Mode</label>
+            <select id="pay-mode-sel" class="select" onchange="toggleSplitBox(this.value, ${grandTotal})">
+              <option value="CASH">💵 Full Cash (${inr(grandTotal)})</option>
+              <option value="UPI">📱 Full UPI / QR (${inr(grandTotal)})</option>
+              <option value="KHATA">📒 Daily Khata / Credit (${inr(grandTotal)})</option>
+              <option value="SPLIT">✂️ Split Payment (Cash + UPI)</option>
+            </select>
+          </div>
+
+          <!-- Khata Customer Picker -->
+          <div id="khata-picker-box" style="display:none;">
+            <label class="label">Select Regular Khata Customer</label>
+            <select id="bill-khata-cust" class="select">
+              ${state.khataCustomers.length === 0 ? `<option value="">-- Add Customer in Khata Tab First --</option>` : ''}
+              ${state.khataCustomers.map(c => `<option value="${c.id}">${escapeHtml(c.name)} (Pending: ${inr(c.balance)})</option>`).join('')}
+            </select>
+          </div>
+
+          <!-- Split Cash + UPI Box -->
+          <div id="split-pay-box" style="display:none;background:var(--bg-soft);padding:10px;border-radius:11px;border:1px solid var(--border);">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div>
+                <label class="label">Cash Paid (₹)</label>
+                <input type="number" id="split-cash-inp" class="input" value="${Math.floor(grandTotal / 2)}" oninput="recalcSplitUpi(${grandTotal})" />
+              </div>
+              <div>
+                <label class="label">UPI Paid (₹)</label>
+                <input type="number" id="split-upi-inp" class="input" readonly value="${grandTotal - Math.floor(grandTotal / 2)}" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-foot" style="display:grid;grid-template-columns:1fr 1.4fr;gap:8px;">
+          <button type="button" class="btn btn-outline" onclick="parkOrderOnTable()">🪑 Park on Table</button>
+          <button type="button" class="btn btn-emerald" onclick="completeBillCheckout(${grandTotal})">✅ Complete Bill</button>
+        </div>
+      `);
+    }
+
+    function toggleSplitBox(mode, total) {
+      document.getElementById('khata-picker-box').style.display = mode === 'KHATA' ? 'block' : 'none';
+      document.getElementById('split-pay-box').style.display = mode === 'SPLIT' ? 'block' : 'none';
+      if (mode === 'SPLIT') recalcSplitUpi(total);
+    }
+
+    function adjustCartQty(idx, delta) {
+      activeCart[idx].qty += delta;
+      if (activeCart[idx].qty <= 0) activeCart.splice(idx, 1);
+      updateHeaderAndCartBar();
+      renderApp();
+      if (activeCart.length === 0) closeModal();
+      else openCartCheckoutModal();
+    }
+
+    function updateChangeDisplay(total) {
+      const given = Number(document.getElementById('cash-given-inp')?.value || 0);
+      const diff = Math.max(0, given - total);
+      const el = document.getElementById('change-return-lbl');
+      if (el) el.textContent = `Change: ${inr(diff)}`;
+    }
+
+    function recalcSplitUpi(total) {
+      const cash = Math.min(total, Math.max(0, Number(document.getElementById('split-cash-inp')?.value || 0)));
+      const upiEl = document.getElementById('split-upi-inp');
+      if (upiEl) upiEl.value = Math.max(0, total - cash);
+    }
+
+    function parkOrderOnTable() {
+      const target = currentOrderTarget === 'Counter' ? 'Table 1' : currentOrderTarget;
+      state.openOrders[target] = {
+        startedAt: state.openOrders[target]?.startedAt || Date.now(),
+        items: JSON.parse(JSON.stringify(activeCart))
+      };
+      activeCart = [];
+      currentOrderTarget = 'Counter';
+      parcelEnabled = false;
+      saveState();
+      closeModal();
+      renderApp();
+      showToast(`Order parked on ${target}`);
+    }
+
+    function completeBillCheckout(grandTotal) {
+      const mode = document.getElementById('pay-mode-sel')?.value || 'CASH';
+      let cashPaid = 0, upiPaid = 0, khataPaid = 0;
+      let customerName = parcelEnabled ? 'Parcel Guest' : (currentOrderTarget !== 'Counter' ? `${currentOrderTarget} Guest` : 'Counter Guest');
+
+      if (mode === 'CASH') {
+        cashPaid = grandTotal;
+      } else if (mode === 'UPI') {
+        upiPaid = grandTotal;
+      } else if (mode === 'KHATA') {
+        const custId = document.getElementById('bill-khata-cust')?.value;
+        const cust = state.khataCustomers.find(c => c.id === custId);
+        if (!cust) {
+          showToast('Please add/select a Khata customer first', 'danger');
+          return;
+        }
+        khataPaid = grandTotal;
+        customerName = cust.name;
+        cust.balance += grandTotal;
+        cust.entries.unshift({
+          id: 'ke-' + Date.now(),
+          date: new Date().toISOString(),
+          type: 'GAVE',
+          text: activeCart.map(i => `${i.qty}x ${i.name}`).join(', '),
+          amount: grandTotal
+        });
+      } else if (mode === 'SPLIT') {
+        cashPaid = Math.min(grandTotal, Math.max(0, Number(document.getElementById('split-cash-inp')?.value || 0)));
+        upiPaid = Math.max(0, grandTotal - cashPaid);
+      }
+
+      const billId = 'BILL-' + (101 + state.bills.length);
+      const nowIso = new Date().toISOString();
+      const channel = parcelEnabled ? 'Parcel' : (currentOrderTarget !== 'Counter' ? 'Dine-In' : 'Counter');
+      const itemsSummary = activeCart.map(i => `${i.qty}x ${i.name}`).join(', ');
+
+      state.bills.push({
+        id: billId,
+        date: nowIso,
+        channel,
+        tableName: currentOrderTarget,
+        customerName,
+        items: JSON.parse(JSON.stringify(activeCart)),
+        parcelFee: parcelEnabled ? Number(state.settings.parcelCharge || 0) : 0,
+        total: grandTotal,
+        cashPaid,
+        upiPaid,
+        khataPaid
+      });
+
+      if (cashPaid > 0) {
+        state.cashbook.push({
+          id: 'cb-' + Date.now() + '-c',
+          date: nowIso,
+          type: 'IN',
+          category: `${channel} Sale (${billId})`,
+          note: itemsSummary,
+          amount: cashPaid,
+          mode: 'CASH',
+          billId
+        });
+      }
+      if (upiPaid > 0) {
+        state.cashbook.push({
+          id: 'cb-' + Date.now() + '-u',
+          date: nowIso,
+          type: 'IN',
+          category: `UPI Sale (${billId})`,
+          note: itemsSummary,
+          amount: upiPaid,
+          mode: 'UPI',
+          billId
+        });
+      }
+
+      if (currentOrderTarget !== 'Counter' && state.openOrders[currentOrderTarget]) {
+        delete state.openOrders[currentOrderTarget];
+      }
+
+      activeCart = [];
+      currentOrderTarget = 'Counter';
+      parcelEnabled = false;
+      saveState();
+      closeModal();
+      renderApp();
+      showToast(`${billId} completed (${inr(grandTotal)})!`);
+    }
+
+    function confirmDeleteBill(billId) {
+      const bill = state.bills.find(b => b.id === billId);
+      if (!bill) return;
+      openConfirmModal({
+        title: `Delete ${bill.id} (${inr(bill.total)})?`,
+        body: `This removes ${bill.id} and reverses ${inr(bill.cashPaid)} Cash, ${inr(bill.upiPaid)} UPI, and ${inr(bill.khataPaid)} Khata.`,
+        confirmText: '🗑️ Delete Bill',
+        onConfirm: () => {
+          captureUndo(`Deleted ${bill.id}`);
+          state.cashbook = state.cashbook.filter(c => c.billId !== bill.id);
+          if (bill.khataPaid > 0) {
+            const cust = state.khataCustomers.find(c => c.name === bill.customerName);
+            if (cust) cust.balance = Math.max(0, cust.balance - bill.khataPaid);
+          }
+          state.bills = state.bills.filter(b => b.id !== billId);
+          saveState();
+          renderApp();
+          showToast(`Deleted ${bill.id}`, 'danger', true);
+        }
+      });
+    }
+
+    // =========================================================================
+    // 8. TAB 2: LIVE TABLES 1–6
+    // =========================================================================
+    function renderTablesTab() {
+      const tables = ['Table 1', 'Table 2', 'Table 3', 'Table 4', 'Table 5', 'Table 6'];
+      return `
+        <div class="flex-between">
+          <div>
+            <h2 class="text-lg font-extrabold">Live Tables (1 to 6)</h2>
+            <div class="text-xs text-muted">Tap a table to add items, edit qty, or settle bill</div>
+          </div>
+          <span class="text-xs font-extrabold text-amber">${Object.keys(state.openOrders).length} Occupied</span>
+        </div>
+
+        <div class="tables-grid">
+          ${tables.map(t => {
+            const ord = state.openOrders[t];
+            if (!ord) {
+              return `
+                <div class="table-card">
+                  <div class="flex-between">
+                    <span class="font-extrabold text-sm">🪑 ${t}</span>
+                    <span class="text-xs font-bold text-emerald">Vacant</span>
+                  </div>
+                  <div class="text-xs text-muted" style="margin:8px 0;">Ready for guests</div>
+                  <button class="btn btn-outline btn-sm btn-block" onclick="openTableInPos('${t}')">+ Take Order</button>
+                </div>
+              `;
+            }
+
+            const total = ord.items.reduce((s, i) => s + i.price * i.qty, 0);
+            const mins = Math.max(1, Math.floor((Date.now() - (ord.startedAt || Date.now())) / 60000));
+            return `
+              <div class="table-card occupied">
+                <div>
+                  <div class="flex-between">
+                    <span class="font-extrabold text-sm text-amber">🍽️ ${t}</span>
+                    <button class="btn-del" style="padding:2px 6px;min-height:26px;font-size:10px;" onclick="confirmCancelTable('${t}')">✕ Cancel</button>
+                  </div>
+                  <div class="flex-between" style="margin:4px 0;">
+                    <span class="font-extrabold text-lg">${inr(total)}</span>
+                    <span class="text-xs text-muted">${mins}m</span>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:4px;margin-top:4px;">
+                    ${ord.items.map((it, idx) => `
+                      <div class="flex-between text-xs" style="background:#fff;padding:3px 6px;border-radius:7px;border:1px solid #FCD34D;">
+                        <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92px;">${escapeHtml(it.name)}</span>
+                        <div style="display:flex;align-items:center;gap:4px;">
+                          <button onclick="changeTableItemQty('${t}', ${idx}, -1)" style="border:none;background:#FEE2E2;color:#B91C1C;font-weight:800;width:18px;height:18px;border-radius:5px;cursor:pointer;">-</button>
+                          <strong>${it.qty}</strong>
+                          <button onclick="changeTableItemQty('${t}', ${idx}, 1)" style="border:none;background:#FEF3C7;color:#92400E;font-weight:800;width:18px;height:18px;border-radius:5px;cursor:pointer;">+</button>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px;">
+                  <button class="btn btn-outline btn-xs" onclick="openTableInPos('${t}')">+ Items</button>
+                  <button class="btn btn-emerald btn-xs" onclick="settleTableNow('${t}')">Settle</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function openTableInPos(tName) {
+      currentOrderTarget = tName;
+      parcelEnabled = false;
+      activeCart = state.openOrders[tName] ? JSON.parse(JSON.stringify(state.openOrders[tName].items)) : [];
+      switchTab('pos');
+    }
+
+    function settleTableNow(tName) {
+      if (!state.openOrders[tName]) return;
+      currentOrderTarget = tName;
+      parcelEnabled = false;
+      activeCart = JSON.parse(JSON.stringify(state.openOrders[tName].items));
+      openCartCheckoutModal();
+    }
+
+    function changeTableItemQty(tName, idx, delta) {
+      const ord = state.openOrders[tName];
+      if (!ord) return;
+      captureUndo(`Edited ${tName}`);
+      ord.items[idx].qty += delta;
+      if (ord.items[idx].qty <= 0) ord.items.splice(idx, 1);
+      if (ord.items.length === 0) delete state.openOrders[tName];
+      saveState();
+      renderApp();
+    }
+
+    function confirmCancelTable(tName) {
+      openConfirmModal({
+        title: `Cancel ${tName} Order?`,
+        body: `Clear all running items on ${tName} and mark it vacant?`,
+        confirmText: '✕ Cancel Table',
+        onConfirm: () => {
+          captureUndo(`Cancelled ${tName}`);
+          delete state.openOrders[tName];
+          saveState();
+          renderApp();
+          showToast(`${tName} marked vacant`, 'danger', true);
+        }
+      });
+    }
+
+    // =========================================================================
+    // 9. TAB 3: DAILY KHATA (REGULAR SHOPKEEPERS & OFFICE ACCOUNTS)
+    // =========================================================================
+    function renderKhataTab() {
+      const totalReceivable = state.khataCustomers.reduce((s, c) => s + Math.max(0, Number(c.balance || 0)), 0);
+      const quickPrice = getQuickChaiPrice();
+
+      return `
+        <div style="background:linear-gradient(135deg,#78350F,#B45309);color:#fff;border-radius:16px;padding:14px;" class="flex-between">
+          <div>
+            <div class="text-xs" style="color:#FDE68A;font-weight:700;">TOTAL DAILY KHATA PENDING</div>
+            <div style="font-size:23px;font-weight:800;margin-top:2px;">${inr(totalReceivable)}</div>
+            <div class="text-xs" style="color:#FEF3C7;">${state.khataCustomers.length} regular customer accounts</div>
+          </div>
+          <button class="btn btn-sm" style="background:#fff;color:#78350F;" onclick="openAddCustomerModal()">+ Add Customer</button>
+        </div>
+
+        ${state.khataCustomers.length === 0 ? `
+          <div class="card" style="text-align:center;padding:24px;">
+            <div class="font-extrabold text-sm">No Regular Khata Customers Yet</div>
+            <div class="text-xs text-muted" style="margin:4px 0 12px;">Add nearby shops or office staff who take daily chai &amp; snacks on monthly/weekly credit.</div>
+            <button class="btn btn-amber btn-sm" onclick="openAddCustomerModal()">+ Add First Customer</button>
+          </div>
+        ` : state.khataCustomers.map(c => {
+          const isOpen = expandedKhataId === c.id;
+          return `
+            <div class="card">
+              <div class="flex-between">
+                <div style="cursor:pointer;flex:1;" onclick="expandedKhataId = '${isOpen ? '' : c.id}'; renderApp();">
+                  <div class="font-extrabold text-base">${escapeHtml(c.name)}</div>
+                  <div class="text-xs text-muted">📞 ${escapeHtml(c.phone || 'No phone')} · ${isOpen ? '▲ Hide Passbook' : '▼ View Passbook (' + c.entries.length + ')'}</div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="font-extrabold text-lg ${c.balance > 0 ? 'text-rose' : 'text-emerald'}">${inr(c.balance)}</div>
+                  <div class="text-xs text-muted">${c.balance > 0 ? 'Pending' : 'Settled'}</div>
+                </div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;margin-top:10px;">
+                <button class="btn btn-amber btn-xs" onclick="quickAddChai('${c.id}')">☕ + Quick Chai (${inr(quickPrice)})</button>
+                <button class="btn btn-outline btn-xs" onclick="openKhataEntryModal('${c.id}', 'GAVE')">+ Custom Entry</button>
+                <button class="btn btn-emerald btn-xs" onclick="openKhataEntryModal('${c.id}', 'GOT')">💰 Receive Pay</button>
+              </div>
+
+              ${c.balance > 0 ? `
+                <button class="btn btn-whatsapp btn-xs btn-block" style="margin-top:6px;" onclick="shareWhatsAppKhata('${c.id}')">
+                  📲 WhatsApp Bill + UPI Link (${inr(c.balance)})
+                </button>
+              ` : ''}
+
+              ${isOpen ? `
+                <div style="margin-top:10px;padding-top:9px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:6px;">
+                  <div class="flex-between">
+                    <span class="text-xs font-extrabold text-muted">PASSBOOK HISTORY</span>
+                    <button class="btn-del" style="padding:2px 7px;min-height:26px;font-size:10px;" onclick="confirmDeleteCustomer('${c.id}')">Delete Account</button>
+                  </div>
+                  ${c.entries.length === 0 ? `<div class="text-xs text-muted">No passbook entries yet.</div>` : c.entries.map(e => `
+                    <div class="flex-between" style="background:var(--bg-soft);padding:6px 8px;border-radius:9px;">
+                      <div style="min-width:0;flex:1;">
+                        <div class="text-xs font-bold">${escapeHtml(e.text)}</div>
+                        <div class="text-xs text-muted">${fmtTime(e.date)}</div>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:6px;">
+                        <span class="font-extrabold text-xs ${e.type === 'GAVE' ? 'text-rose' : 'text-emerald'}">
+                          ${e.type === 'GAVE' ? '+' : '-'}${inr(e.amount)}
+                        </span>
+                        <button class="btn-del" style="padding:2px 6px;min-height:26px;" onclick="confirmDeleteKhataEntry('${c.id}', '${e.id}')">🗑️</button>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function quickAddChai(custId) {
+      const cust = state.khataCustomers.find(c => c.id === custId);
+      if (!cust) return;
+      const price = getQuickChaiPrice();
+      cust.balance += price;
+      cust.entries.unshift({
+        id: 'ke-' + Date.now(),
+        date: new Date().toISOString(),
+        type: 'GAVE',
+        text: '1x Quick Chai',
+        amount: price
+      });
+      saveState();
+      renderApp();
+      showToast(`+1 Chai (${inr(price)}) added to ${cust.name}`);
+    }
+
+    function openKhataEntryModal(custId, type) {
+      const cust = state.khataCustomers.find(c => c.id === custId);
+      if (!cust) return;
+      const isGave = type === 'GAVE';
+      openModal(`
+        <div class="modal-head">
+          <div class="modal-title">${isGave ? '☕ Add Chai / Snacks Entry' : '💰 Receive Payment'} · ${escapeHtml(cust.name)}</div>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="submitKhataEntry(event, '${custId}', '${type}')">
+          <div class="modal-body">
+            <div>
+              <label class="label">Amount (₹)</label>
+              <input type="number" name="amount" class="input" required min="1" value="${isGave ? '' : cust.balance}" placeholder="Enter amount" autofocus />
+            </div>
+            ${!isGave ? `
+              <div>
+                <label class="label">Payment Received Mode (Adds to Galla)</label>
+                <select name="payMode" class="select">
+                  <option value="CASH">💵 Cash in Drawer</option>
+                  <option value="UPI">📱 UPI / Bank Transfer</option>
+                </select>
+              </div>
+            ` : ''}
+            <div>
+              <label class="label">${isGave ? 'Items Note' : 'Receipt Note'}</label>
+              <input type="text" name="text" class="input" required value="${isGave ? 'Chai & Nashta' : 'Khata Payment Received'}" />
+            </div>
+          </div>
+          <div class="modal-foot">
+            <button type="submit" class="btn ${isGave ? 'btn-amber' : 'btn-emerald'} btn-block">
+              ${isGave ? 'Add to Khata' : 'Confirm Payment & Log Cashbook'}
+            </button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitKhataEntry(e, custId, type) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const amount = Number(fd.get('amount')) || 0;
+      const text = String(fd.get('text') || '').trim();
+      const payMode = String(fd.get('payMode') || 'CASH');
+      const cust = state.khataCustomers.find(c => c.id === custId);
+      if (!cust || amount <= 0) return;
+
+      const nowIso = new Date().toISOString();
+      if (type === 'GAVE') {
+        cust.balance += amount;
+      } else {
+        cust.balance = Math.max(0, cust.balance - amount);
+        state.cashbook.push({
+          id: 'cb-' + Date.now(),
+          date: nowIso,
+          type: 'IN',
+          category: `Khata Recovery (${cust.name})`,
+          note: text,
+          amount,
+          mode: payMode
+        });
+      }
+
+      cust.entries.unshift({ id: 'ke-' + Date.now(), date: nowIso, type, text, amount });
+      saveState();
+      closeModal();
+      renderApp();
+      showToast(type === 'GAVE' ? 'Khata entry added!' : `Received ${inr(amount)} (${payMode})!`);
+    }
+
+    function confirmDeleteKhataEntry(custId, entryId) {
+      const cust = state.khataCustomers.find(c => c.id === custId);
+      const entry = cust?.entries.find(e => e.id === entryId);
+      if (!cust || !entry) return;
+      openConfirmModal({
+        title: `Delete Entry (${inr(entry.amount)})?`,
+        body: `Remove "${entry.text}" and adjust ${cust.name}'s balance?`,
+        confirmText: '🗑️ Delete Entry',
+        onConfirm: () => {
+          captureUndo(`Deleted Khata entry`);
+          if (entry.type === 'GAVE') cust.balance = Math.max(0, cust.balance - entry.amount);
+          else cust.balance += entry.amount;
+          cust.entries = cust.entries.filter(e => e.id !== entryId);
+          saveState();
+          renderApp();
+          showToast('Entry deleted & balance adjusted', 'danger', true);
+        }
+      });
+    }
+
+    function confirmDeleteCustomer(custId) {
+      const cust = state.khataCustomers.find(c => c.id === custId);
+      if (!cust) return;
+      openConfirmModal({
+        title: `Delete ${cust.name}?`,
+        body: `Remove ${cust.name} and their passbook history permanently?`,
+        confirmText: '🗑️ Delete Customer',
+        onConfirm: () => {
+          captureUndo(`Deleted ${cust.name}`);
+          state.khataCustomers = state.khataCustomers.filter(c => c.id !== custId);
+          expandedKhataId = null;
+          saveState();
+          renderApp();
+          showToast(`Removed ${cust.name}`, 'danger', true);
+        }
+      });
+    }
+
+    function openAddCustomerModal() {
+      openModal(`
+        <div class="modal-head">
+          <div class="modal-title">+ Add Regular Khata Customer</div>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="saveNewCustomer(event)">
+          <div class="modal-body">
+            <div>
+              <label class="label">Shop / Office / Customer Name</label>
+              <input type="text" name="name" class="input" required placeholder="e.g. Patil Medical Store" autofocus />
+            </div>
+            <div>
+              <label class="label">WhatsApp Mobile Number</label>
+              <input type="tel" name="phone" class="input" placeholder="e.g. 9822012345" />
+            </div>
+            <div>
+              <label class="label">Opening Pending Balance (₹)</label>
+              <input type="number" name="opening" class="input" value="0" min="0" />
+            </div>
+          </div>
+          <div class="modal-foot">
+            <button type="submit" class="btn btn-amber btn-block">Save Customer</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveNewCustomer(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const name = String(fd.get('name')).trim();
+      const phone = String(fd.get('phone') || '').trim();
+      const opening = Number(fd.get('opening')) || 0;
+      state.khataCustomers.unshift({
+        id: 'c-' + Date.now(),
+        name,
+        phone,
+        balance: opening,
+        entries: opening > 0 ? [{ id: 'ke-' + Date.now(), date: new Date().toISOString(), type: 'GAVE', text: 'Opening Pending Balance', amount: opening }] : []
+      });
+      saveState();
+      closeModal();
+      renderApp();
+      showToast(`${name} added to Khata!`);
+    }
+
+    function shareWhatsAppKhata(custId) {
+      const cust = state.khataCustomers.find(c => c.id === custId);
+      if (!cust) return;
+      const recentLines = cust.entries.slice(0, 6).map(e => `• ${e.text}: ${e.type === 'GAVE' ? '+' : '-'}${inr(e.amount)}`).join('\n');
+      const upiLink = `upi://pay?pa=${encodeURIComponent(state.settings.upiId)}&pn=${encodeURIComponent(state.settings.hotelName)}&am=${cust.balance}&cu=INR`;
+      const msg = `*${state.settings.hotelName}*\nNamaste *${cust.name}*,\n\nYour Daily Chai & Snacks Khata Summary:\n${recentLines}\n\n*Total Pending Amount: ${inr(cust.balance)}*\nPay directly via UPI: ${upiLink}`;
+      const cleanPhone = (cust.phone || '').replace(/\D/g, '');
+      const waPhone = cleanPhone.length === 10 ? '91' + cleanPhone : cleanPhone;
+      const url = waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    }
+
+    // =========================================================================
+    // 10. TAB 4: MENU & RATES MANAGER
+    // =========================================================================
+    function renderMenuRatesTab() {
+      const cats = ['All', 'Tea & Coffee', 'Snacks', 'Bakery'];
+      const filtered = state.menu.filter(m => {
+        const okCat = menuCategoryFilter === 'All' || m.category === menuCategoryFilter;
+        const okSearch = !menuSearchFilter || m.name.toLowerCase().includes(menuSearchFilter.toLowerCase());
+        return okCat && okSearch;
+      });
+
+      return `
+        <div class="flex-between">
+          <div>
+            <h2 class="text-lg font-extrabold">Menu &amp; Rates Editor</h2>
+            <div class="text-xs text-muted">Change prices, Half/Full rates, Sold Out status &amp; add items</div>
+          </div>
+          <div style="display:flex;gap:5px;">
+            <button class="btn btn-outline btn-xs" onclick="openBulkPriceModal()">⚡ Bulk Adjust</button>
+            <button class="btn btn-amber btn-xs" onclick="openMenuEditorModal()">+ New Item</button>
+          </div>
+        </div>
+
+        <input type="search" class="input" placeholder="🔍 Search item to edit rate..." value="${escapeHtml(menuSearchFilter)}" oninput="menuSearchFilter=this.value; renderApp();" />
+
+        <div class="cat-strip">
+          ${cats.map(c => `
+            <button class="cat-pill ${menuCategoryFilter === c ? 'active' : ''}" onclick="menuCategoryFilter='${c}'; renderApp();">${c}</button>
+          `).join('')}
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${filtered.map(m => {
+            const isHF = m.pricingType === 'HALF_FULL';
+            const isAvail = m.active !== false;
+            return `
+              <div class="card" style="opacity:${isAvail ? '1' : '0.68'};">
+                <div class="flex-between">
+                  <div>
+                    <div class="font-extrabold text-sm">${m.emoji || '☕'} ${escapeHtml(m.name)}</div>
+                    <div class="text-xs text-muted">${escapeHtml(m.category)} · ${isHF ? 'Half / Full Rate' : 'Single Rate'}</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div class="font-extrabold text-base text-amber">
+                      ${isHF ? `${inr(m.halfPrice)} / ${inr(m.fullPrice)}` : inr(m.price)}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex-between" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);">
+                  <button class="btn btn-xs ${isAvail ? 'btn-emerald' : 'btn-outline'}" onclick="toggleMenuItemActive('${m.id}')">
+                    ${isAvail ? '✅ In Stock' : '🚫 Sold Out'}
+                  </button>
+                  <div style="display:flex;gap:5px;align-items:center;">
+                    <button class="btn btn-outline btn-xs" onclick="nudgeItemRate('${m.id}', -1)">-₹1</button>
+                    <button class="btn btn-outline btn-xs" onclick="nudgeItemRate('${m.id}', 1)">+₹1</button>
+                    <button class="btn btn-amber btn-xs" onclick="openMenuEditorModal('${m.id}')">✏️ Edit</button>
+                    <button class="btn-del" style="padding:3px 7px;min-height:30px;" onclick="confirmDeleteMenuItem('${m.id}')">🗑️</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function toggleMenuItemActive(menuId) {
+      const item = state.menu.find(m => m.id === menuId);
+      if (!item) return;
+      item.active = item.active === false ? true : false;
+      saveState();
+      renderApp();
+      showToast(`${item.name}: ${item.active ? 'In Stock' : 'Marked Sold Out'}`);
+    }
+
+    function nudgeItemRate(menuId, delta) {
+      const item = state.menu.find(m => m.id === menuId);
+      if (!item) return;
+      if (item.pricingType === 'HALF_FULL') {
+        item.halfPrice = Math.max(1, Number(item.halfPrice || 10) + delta);
+        item.fullPrice = Math.max(1, Number(item.fullPrice || 20) + delta);
+      } else {
+        item.price = Math.max(1, Number(item.price || 10) + delta);
+      }
+      saveState();
+      renderApp();
+    }
+
+    function openMenuEditorModal(menuId = null) {
+      const item = menuId ? state.menu.find(m => m.id === menuId) : null;
+      editorPricingType = item ? (item.pricingType || 'SINGLE') : 'SINGLE';
+
+      openModal(`
+        <div class="modal-head">
+          <div class="modal-title">${item ? '✏️ Edit Item & Rate' : '+ Add New Menu Item'}</div>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="saveMenuItemForm(event, '${menuId || ''}')">
+          <div class="modal-body">
+            <div style="display:grid;grid-template-columns:68px 1fr;gap:8px;">
+              <div>
+                <label class="label">Icon</label>
+                <input type="text" name="emoji" class="input" style="text-align:center;font-size:18px;" value="${escapeHtml(item?.emoji || '☕')}" />
+              </div>
+              <div>
+                <label class="label">Item Name</label>
+                <input type="text" name="name" class="input" required placeholder="e.g. Special Tandoori Chai" value="${escapeHtml(item?.name || '')}" />
+              </div>
+            </div>
+
+            <div>
+              <label class="label">Category</label>
+              <select name="category" class="select">
+                ${['Tea & Coffee', 'Snacks', 'Bakery'].map(c => `
+                  <option value="${c}" ${item?.category === c ? 'selected' : ''}>${c}</option>
+                `).join('')}
+              </select>
+            </div>
+
+            <div>
+              <label class="label">Pricing Type</label>
+              <select name="pricingType" class="select" onchange="editorPricingType=this.value; document.getElementById('single-rate-box').style.display=this.value==='SINGLE'?'block':'none'; document.getElementById('hf-rate-box').style.display=this.value==='HALF_FULL'?'grid':'none';">
+                <option value="SINGLE" ${editorPricingType === 'SINGLE' ? 'selected' : ''}>Single Fixed Rate</option>
+                <option value="HALF_FULL" ${editorPricingType === 'HALF_FULL' ? 'selected' : ''}>Half &amp; Full Rates</option>
+              </select>
+            </div>
+
+            <div id="single-rate-box" style="display:${editorPricingType === 'SINGLE' ? 'block' : 'none'};">
+              <label class="label">Selling Price (₹)</label>
+              <input type="number" name="price" class="input" min="1" value="${item?.price || 15}" />
+            </div>
+
+            <div id="hf-rate-box" style="display:${editorPricingType === 'HALF_FULL' ? 'grid' : 'none'};grid-template-columns:1fr 1fr;gap:8px;">
+              <div>
+                <label class="label">Half / Single Rate (₹)</label>
+                <input type="number" name="halfPrice" class="input" min="1" value="${item?.halfPrice || 15}" />
+              </div>
+              <div>
+                <label class="label">Full / Plate Rate (₹)</label>
+                <input type="number" name="fullPrice" class="input" min="1" value="${item?.fullPrice || 30}" />
+              </div>
+            </div>
+          </div>
+          <div class="modal-foot">
+            <button type="submit" class="btn btn-emerald btn-block">💾 Save Item &amp; Rate</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveMenuItemForm(e, existingId) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const name = String(fd.get('name')).trim();
+      const emoji = String(fd.get('emoji') || '☕').trim();
+      const category = String(fd.get('category'));
+      const pricingType = String(fd.get('pricingType'));
+      const price = Math.max(1, Number(fd.get('price')) || 10);
+      const halfPrice = Math.max(1, Number(fd.get('halfPrice')) || 15);
+      const fullPrice = Math.max(1, Number(fd.get('fullPrice')) || 30);
+
+      if (existingId) {
+        const idx = state.menu.findIndex(m => m.id === existingId);
+        if (idx !== -1) {
+          state.menu[idx] = { ...state.menu[idx], name, emoji, category, pricingType, price, halfPrice, fullPrice };
+        }
+      } else {
+        state.menu.unshift({
+          id: 'm-' + Date.now(),
+          name,
+          emoji,
+          category,
+          pricingType,
+          price,
+          halfPrice,
+          fullPrice,
+          active: true
+        });
+      }
+      saveState();
+      closeModal();
+      renderApp();
+      showToast(existingId ? 'Rate updated!' : `${name} added to menu!`);
+    }
+
+    function confirmDeleteMenuItem(menuId) {
+      const item = state.menu.find(m => m.id === menuId);
+      if (!item) return;
+      openConfirmModal({
+        title: `Delete "${item.name}"?`,
+        body: `Remove ${item.name} from your counter menu?`,
+        confirmText: '🗑️ Delete Item',
+        onConfirm: () => {
+          captureUndo(`Deleted ${item.name}`);
+          state.menu = state.menu.filter(m => m.id !== menuId);
+          saveState();
+          renderApp();
+          showToast(`Removed ${item.name}`, 'danger', true);
+        }
+      });
+    }
+
+    function openBulkPriceModal() {
+      openModal(`
+        <div class="modal-head">
+          <div class="modal-title">⚡ Bulk Rate Adjust</div>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="applyBulkRateUpdate(event)">
+          <div class="modal-body">
+            <div>
+              <label class="label">Category to Update</label>
+              <select name="category" class="select">
+                <option value="ALL">All Menu Items</option>
+                <option value="Tea & Coffee">Tea &amp; Coffee Only</option>
+                <option value="Snacks">Snacks Only</option>
+                <option value="Bakery">Bakery Only</option>
+              </select>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div>
+                <label class="label">Adjustment Type</label>
+                <select name="mode" class="select">
+                  <option value="FLAT">Flat Rupees (₹)</option>
+                  <option value="PERCENT">Percentage (%)</option>
+                </select>
+              </div>
+              <div>
+                <label class="label">Amount (+ or -)</label>
+                <input type="number" name="delta" class="input" required value="2" placeholder="e.g. 2 or -2" />
+              </div>
+            </div>
+          </div>
+          <div class="modal-foot">
+            <button type="submit" class="btn btn-amber btn-block">Apply New Rates</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function applyBulkRateUpdate(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const cat = String(fd.get('category'));
+      const mode = String(fd.get('mode'));
+      const delta = Number(fd.get('delta')) || 0;
+      if (delta === 0) return;
+
+      captureUndo('Bulk Rate Update');
+      const calc = (oldVal) => {
+        if (mode === 'PERCENT') return Math.max(1, Math.round(oldVal * (1 + delta / 100)));
+        return Math.max(1, oldVal + delta);
+      };
+
+      state.menu.forEach(m => {
+        if (cat === 'ALL' || m.category === cat) {
+          m.price = calc(Number(m.price || 10));
+          m.halfPrice = calc(Number(m.halfPrice || 10));
+          m.fullPrice = calc(Number(m.fullPrice || 20));
+        }
+      });
+
+      saveState();
+      closeModal();
+      renderApp();
+      showToast('Bulk rates updated!', 'success', true);
+    }
+
+    // =========================================================================
+    // 11. TAB 5: KITCHEN STOCK & DAILY GALLA
+    // =========================================================================
+    function renderStockTab() {
+      const todayKey = getLocalDateKey();
+      const opening = Number(state.settings.openingCash || 0);
+      const allCashIn = state.cashbook.filter(e => e.type === 'IN' && e.mode === 'CASH').reduce((s, e) => s + Number(e.amount || 0), 0);
+      const allCashOut = state.cashbook.filter(e => e.type === 'OUT' && e.mode === 'CASH').reduce((s, e) => s + Number(e.amount || 0), 0);
+      const cashDrawer = opening + allCashIn - allCashOut;
+
+      const todayUpi = state.cashbook.filter(e => getLocalDateKey(e.date) === todayKey && e.type === 'IN' && e.mode === 'UPI').reduce((s, e) => s + Number(e.amount || 0), 0);
+      const todayIn = state.cashbook.filter(e => getLocalDateKey(e.date) === todayKey && e.type === 'IN').reduce((s, e) => s + Number(e.amount || 0), 0);
+      const todayExp = state.cashbook.filter(e => getLocalDateKey(e.date) === todayKey && e.type === 'OUT').reduce((s, e) => s + Number(e.amount || 0), 0);
+      const netCashFlow = todayIn - todayExp;
+
+      const expensesList = state.cashbook.filter(e => e.type === 'OUT').slice().reverse().slice(0, 8);
+
+      return `
+        <!-- Daily Galla Summary Cards -->
+        <div class="flex-between">
+          <h2 class="text-lg font-extrabold">Daily Galla &amp; Kitchen Stock</h2>
+          <button class="btn btn-rose btn-xs" onclick="openAddExpenseModal()">+ Add Expense</button>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-box" style="background:var(--emerald-50);border-color:#A7F3D0;">
+            <div class="text-xs font-extrabold text-emerald">💵 CASH IN DRAWER</div>
+            <div class="text-xl font-extrabold text-emerald" style="margin-top:2px;">${inr(cashDrawer)}</div>
+            <div class="text-xs text-muted">Includes ${inr(opening)} opening</div>
+          </div>
+          <div class="stat-box" style="background:var(--blue-50);border-color:#BFDBFE;">
+            <div class="text-xs font-extrabold text-blue">📱 TODAY UPI / BANK</div>
+            <div class="text-xl font-extrabold text-blue" style="margin-top:2px;">${inr(todayUpi)}</div>
+            <div class="text-xs text-muted">Digital QR receipts</div>
+          </div>
+          <div class="stat-box" style="background:var(--rose-50);border-color:#FECDD3;">
+            <div class="text-xs font-extrabold text-rose">💸 TODAY EXPENSES</div>
+            <div class="text-xl font-extrabold text-rose" style="margin-top:2px;">${inr(todayExp)}</div>
+            <div class="text-xs text-muted">Milk, gas, wages &amp; supplies</div>
+          </div>
+          <div class="stat-box" style="background:var(--amber-50);border-color:var(--border-amber);">
+            <div class="text-xs font-extrabold text-amber">📈 TODAY NET CASH FLOW</div>
+            <div class="text-xl font-extrabold ${netCashFlow >= 0 ? 'text-emerald' : 'text-rose'}" style="margin-top:2px;">${inr(netCashFlow)}</div>
+            <div class="text-xs text-muted">Sales (${inr(todayIn)}) - Exp</div>
+          </div>
+        </div>
+
+        <!-- Kitchen Raw Material Stock Tracker -->
+        <div class="card">
+          <div class="flex-between" style="margin-bottom:8px;">
+            <div>
+              <div class="font-extrabold text-sm">🥛 Kitchen Raw Material Stock</div>
+              <div class="text-xs text-muted">Track daily Milk, Chai Patti, Sugar, Oil, Besan, Pav &amp; Cups</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            ${state.kitchenStock.map(s => {
+              const isLow = Number(s.qty) <= Number(s.minQty);
+              return `
+                <div class="flex-between" style="padding:8px 10px;background:${isLow ? 'var(--rose-50)' : 'var(--bg-soft)'};border-radius:11px;border:1px solid ${isLow ? '#FDA4AF' : 'var(--border)'};">
+                  <div>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <span class="font-extrabold text-sm">${escapeHtml(s.name)}</span>
+                      ${isLow ? `<span style="background:var(--rose-600);color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:6px;">LOW STOCK</span>` : ''}
+                    </div>
+                    <div class="text-xs text-muted">Current: <strong class="${isLow ? 'text-rose' : 'text-emerald'}">${s.qty} ${escapeHtml(s.unit)}</strong> (Alert ≤ ${s.minQty})</div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:4px;">
+                    <button class="btn btn-outline btn-xs" onclick="adjustKitchenStock('${s.id}', -1)">-1</button>
+                    <button class="btn btn-emerald btn-xs" onclick="adjustKitchenStock('${s.id}', 1)">+1</button>
+                    <button class="btn-del" style="padding:4px 7px;min-height:30px;" onclick="setKitchenStockZero('${s.id}')">Set 0</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- Recent Expenses History with Delete + Undo -->
+        <div class="card">
+          <div class="flex-between" style="margin-bottom:8px;">
+            <span class="font-extrabold text-sm">🧾 Recent Expenses History</span>
+            <button class="btn btn-rose btn-xs" onclick="openAddExpenseModal()">+ Expense</button>
+          </div>
+          ${expensesList.length === 0 ? `
+            <div class="text-xs text-muted" style="text-align:center;padding:12px;">No expenses recorded yet.</div>
+          ` : `
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              ${expensesList.map(e => `
+                <div class="flex-between" style="padding:7px 9px;background:var(--bg-soft);border-radius:10px;border:1px solid var(--border);">
+                  <div style="min-width:0;flex:1;">
+                    <div class="text-xs font-extrabold">${escapeHtml(e.category)} · <span class="text-rose">-${inr(e.amount)}</span> (${e.mode})</div>
+                    <div class="text-xs text-muted">${escapeHtml(e.note || 'Expense')} · ${fmtTime(e.date)}</div>
+                  </div>
+                  <button class="btn-del" onclick="confirmDeleteExpense('${e.id}')">🗑️</button>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function adjustKitchenStock(stockId, delta) {
+      const item = state.kitchenStock.find(s => s.id === stockId);
+      if (!item) return;
+      item.qty = Math.max(0, Number((Number(item.qty) + delta).toFixed(2)));
+      saveState();
+      renderApp();
+    }
+
+    function setKitchenStockZero(stockId) {
+      const item = state.kitchenStock.find(s => s.id === stockId);
+      if (!item) return;
+      captureUndo(`Set ${item.name} to 0`);
+      item.qty = 0;
+      saveState();
+      renderApp();
+      showToast(`${item.name} set to 0 ${item.unit}`, 'success', true);
+    }
+
+    function openAddExpenseModal() {
+      openModal(`
+        <div class="modal-head">
+          <div class="modal-title text-rose">💸 Add Kitchen / Shop Expense</div>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="submitExpenseForm(event)">
+          <div class="modal-body">
+            <div>
+              <label class="label">Expense Category</label>
+              <select name="category" class="select">
+                <option value="Milk">Milk (Doodh)</option>
+                <option value="Gas Cylinder">Gas Cylinder</option>
+                <option value="Staff Tea/Wages">Staff Tea / Wages</option>
+                <option value="Vegetables">Vegetables &amp; Groceries</option>
+                <option value="Rent">Shop Rent / Electricity</option>
+                <option value="Other">Other Expense</option>
+              </select>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div>
+                <label class="label">Amount (₹)</label>
+                <input type="number" name="amount" class="input" required min="1" placeholder="e.g. 250" autofocus />
+              </div>
+              <div>
+                <label class="label">Paid From</label>
+                <select name="mode" class="select">
+                  <option value="CASH">💵 Cash Drawer</option>
+                  <option value="UPI">📱 UPI / Bank</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="label">Note / Details</label>
+              <input type="text" name="note" class="input" placeholder="e.g. 5L dairy milk / cylinder refill" />
+            </div>
+          </div>
+          <div class="modal-foot">
+            <button type="submit" class="btn btn-rose btn-block">Deduct Expense</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitExpenseForm(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const category = String(fd.get('category'));
+      const amount = Number(fd.get('amount')) || 0;
+      const mode = String(fd.get('mode') || 'CASH');
+      const note = String(fd.get('note') || category).trim();
+      if (amount <= 0) return;
+
+      state.cashbook.push({
+        id: 'cb-' + Date.now(),
+        date: new Date().toISOString(),
+        type: 'OUT',
+        category,
+        note,
+        amount,
+        mode
+      });
+      saveState();
+      closeModal();
+      renderApp();
+      showToast(`Expense ${inr(amount)} deducted from ${mode}`);
+    }
+
+    function confirmDeleteExpense(cbId) {
+      const item = state.cashbook.find(c => c.id === cbId);
+      if (!item) return;
+      openConfirmModal({
+        title: `Delete Expense (${inr(item.amount)})?`,
+        body: `Remove "${item.category}" (${item.mode}) and restore ${inr(item.amount)} back to your balance?`,
+        confirmText: '🗑️ Delete Expense',
+        onConfirm: () => {
+          captureUndo(`Deleted ${item.category}`);
+          state.cashbook = state.cashbook.filter(c => c.id !== cbId);
+          saveState();
+          renderApp();
+          showToast('Expense deleted', 'danger', true);
+        }
+      });
+    }
+
+    // =========================================================================
+    // 12. TAB 6: MONTHLY REPORTS & INLINE SVG CHART VIEW
+    // =========================================================================
+    function getFilteredReportData() {
+      const todayKey = getLocalDateKey();
+      const yestKey = getLocalDateKey(isoDaysAgo(1));
+      const sevenAgoKey = getLocalDateKey(isoDaysAgo(6));
+      const thisMonthKey = getMonthKey(new Date().toISOString());
+      const lastMonthKey = getMonthKey(isoMonthsAgo(1, 10));
+
+      const matchDate = (iso) => {
+        const dk = getLocalDateKey(iso);
+        const mk = getMonthKey(iso);
+        if (reportPeriod === 'TODAY') return dk === todayKey;
+        if (reportPeriod === 'YESTERDAY') return dk === yestKey;
+        if (reportPeriod === '7DAYS') return dk >= sevenAgoKey && dk <= todayKey;
+        if (reportPeriod === 'MONTH') return mk === thisMonthKey;
+        if (reportPeriod === 'LAST_MONTH') return mk === lastMonthKey;
+        if (reportPeriod === 'CUSTOM_MONTH') return mk === reportSelectedMonth;
+        return true; // ALL
+      };
+
+      const bills = state.bills.filter(b => matchDate(b.date));
+      const entries = state.cashbook.filter(c => matchDate(c.date));
+      return { bills, entries, matchDate };
+    }
+
+    function renderReportsTab() {
+      const { bills, entries } = getFilteredReportData();
+
+      const grossSales = bills.reduce((s, b) => s + Number(b.total || 0), 0);
+      const billCount = bills.length;
+      const avgBill = billCount > 0 ? grossSales / billCount : 0;
+      const totalExpenses = entries.filter(e => e.type === 'OUT').reduce((s, e) => s + Number(e.amount || 0), 0);
+      const netProfit = grossSales - totalExpenses;
+
+      const cashSum = bills.reduce((s, b) => s + Number(b.cashPaid || 0), 0);
+      const upiSum = bills.reduce((s, b) => s + Number(b.upiPaid || 0), 0);
+      const khataSum = bills.reduce((s, b) => s + Number(b.khataPaid || 0), 0);
+
+      // Item Leaderboard
+      const itemStats = {};
+      bills.forEach(b => {
+        b.items.forEach(it => {
+          if (!itemStats[it.name]) itemStats[it.name] = { name: it.name, qty: 0, rev: 0 };
+          itemStats[it.name].qty += Number(it.qty || 0);
+          itemStats[it.name].rev += Number(it.price || 0) * Number(it.qty || 0);
+        });
+      });
+      const leaderboard = Object.values(itemStats).sort((a, b) => b.rev - a.rev).slice(0, 6);
+
+      const periods = [
+        { id: 'TODAY', label: 'Today' },
+        { id: 'YESTERDAY', label: 'Yesterday' },
+        { id: '7DAYS', label: 'Last 7 Days' },
+        { id: 'MONTH', label: 'This Month' },
+        { id: 'LAST_MONTH', label: 'Last Month' },
+        { id: 'ALL', label: 'All Time' }
+      ];
+
+      return `
+        <div class="flex-between">
+          <h2 class="text-lg font-extrabold">Monthly Reports &amp; Charts</h2>
+          <input type="month" class="input" style="max-width:152px;min-height:36px;padding:5px 8px;font-size:12px;" value="${reportSelectedMonth}" onchange="reportSelectedMonth=this.value; reportPeriod='CUSTOM_MONTH'; renderApp();" />
+        </div>
+
+        <!-- Period Filter Pills -->
+        <div class="cat-strip">
+          ${periods.map(p => `
+            <button class="cat-pill ${reportPeriod === p.id ? 'active' : ''}" onclick="reportPeriod='${p.id}'; renderApp();">${p.label}</button>
+          `).join('')}
+        </div>
+
+        <!-- Executive KPI Cards -->
+        <div class="stat-grid">
+          <div class="stat-box" style="background:var(--amber-50);border-color:var(--border-amber);">
+            <div class="text-xs font-extrabold text-amber">GROSS SALES</div>
+            <div class="text-xl font-extrabold text-amber" style="margin-top:2px;">${inr(grossSales)}</div>
+            <div class="text-xs text-muted">${billCount} Bills · Avg ${inr(avgBill)}</div>
+          </div>
+          <div class="stat-box" style="background:var(--emerald-50);border-color:#A7F3D0;">
+            <div class="text-xs font-extrabold text-emerald">NET PROFIT</div>
+            <div class="text-xl font-extrabold ${netProfit >= 0 ? 'text-emerald' : 'text-rose'}" style="margin-top:2px;">${inr(netProfit)}</div>
+            <div class="text-xs text-muted">Expenses: ${inr(totalExpenses)}</div>
+          </div>
+        </div>
+
+        <!-- Chart A: Daily Sales vs Expenses Bar Chart -->
+        <div class="card">
+          <div class="flex-between" style="margin-bottom:6px;">
+            <span class="font-extrabold text-sm">📊 Daily Sales vs. Expenses</span>
+            <span class="text-xs text-muted">Amber: Sales · Rose: Exp</span>
+          </div>
+          <div class="chart-box">${buildDailySalesVsExpenseSvg(bills, entries)}</div>
+        </div>
+
+        <!-- Chart B: 6-Month Revenue & Net Profit Trend -->
+        <div class="card">
+          <div class="flex-between" style="margin-bottom:6px;">
+            <span class="font-extrabold text-sm">📈 6-Month Revenue &amp; Profit Trend</span>
+            <span class="text-xs text-muted">Amber: Sales · Green: Profit</span>
+          </div>
+          <div class="chart-box">${buildSixMonthTrendSvg()}</div>
+        </div>
+
+        <!-- Chart C: Payment Mode Donut Chart -->
+        <div class="card">
+          <div class="font-extrabold text-sm" style="margin-bottom:6px;">🍩 Payment Breakdown (Cash vs UPI vs Khata)</div>
+          ${buildPaymentDonutSvg(cashSum, upiSum, khataSum)}
+        </div>
+
+        <!-- Top-Selling Items Leaderboard -->
+        <div class="card">
+          <div class="font-extrabold text-sm" style="margin-bottom:8px;">🏆 Top-Selling Items Leaderboard</div>
+          ${leaderboard.length === 0 ? `
+            <div class="text-xs text-muted" style="text-align:center;padding:12px;">No item sales in this period.</div>
+          ` : leaderboard.map((it, idx) => {
+            const pct = grossSales > 0 ? Math.min(100, Math.round((it.rev / grossSales) * 100)) : 0;
+            return `
+              <div style="margin-bottom:8px;">
+                <div class="flex-between text-xs font-bold">
+                  <span>#${idx + 1} ${escapeHtml(it.name)} (${it.qty} sold)</span>
+                  <span class="text-amber font-extrabold">${inr(it.rev)} (${pct}%)</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${pct}%;background:var(--amber-600);"></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Export & Backup Bar -->
+        <div class="card" style="display:flex;flex-direction:column;gap:7px;">
+          <div class="text-xs font-extrabold text-muted" style="text-transform:uppercase;">Export &amp; Data Backup</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+            <button class="btn btn-whatsapp btn-sm" onclick="shareWhatsAppReport()">📲 WhatsApp Report</button>
+            <button class="btn btn-blue btn-sm" onclick="downloadCsvReport()">📊 Download CSV (Excel)</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+            <button class="btn btn-outline btn-sm" onclick="exportJsonBackup()">💾 Backup (.json)</button>
+            <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+              📂 Restore (.json)
+              <input type="file" accept=".json" style="display:none;" onchange="importJsonBackup(event)" />
+            </label>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildDailySalesVsExpenseSvg(bills, entries) {
+      // Group last 7 active days or days in selected period
+      const map = {};
+      bills.forEach(b => {
+        const k = getLocalDateKey(b.date);
+        if (!map[k]) map[k] = { key: k, sales: 0, exp: 0 };
+        map[k].sales += Number(b.total || 0);
+      });
+      entries.filter(e => e.type === 'OUT').forEach(e => {
+        const k = getLocalDateKey(e.date);
+        if (!map[k]) map[k] = { key: k, sales: 0, exp: 0 };
+        map[k].exp += Number(e.amount || 0);
+      });
+
+      let rows = Object.values(map).sort((a, b) => a.key.localeCompare(b.key)).slice(-7);
+      if (rows.length === 0) {
+        rows = [{ key: getLocalDateKey(), sales: 0, exp: 0 }];
+      }
+
+      const maxVal = Math.max(100, ...rows.map(r => Math.max(r.sales, r.exp)));
+      const W = 360, H = 155, padL = 12, padB = 26, chartH = 105;
+      const slotW = (W - padL * 2) / rows.length;
+
+      const bars = rows.map((r, i) => {
+        const xCenter = padL + i * slotW + slotW / 2;
+        const sH = Math.round((r.sales / maxVal) * chartH);
+        const eH = Math.round((r.exp / maxVal) * chartH);
+        const dayLbl = r.key.slice(8, 10) + '/' + r.key.slice(5, 7);
+        return `
+          <rect x="${xCenter - 13}" y="${22 + chartH - sH}" width="11" height="${Math.max(2, sH)}" rx="3" fill="#D97706" />
+          <rect x="${xCenter + 2}" y="${22 + chartH - eH}" width="11" height="${Math.max(2, eH)}" rx="3" fill="#E11D48" />
+          <text x="${xCenter}" y="${18 + chartH - Math.max(sH, eH)}" font-size="9" font-weight="700" fill="#44403C" text-anchor="middle">₹${Math.round(r.sales)}</text>
+          <text x="${xCenter}" y="${H - 6}" font-size="9.5" font-weight="700" fill="#57534E" text-anchor="middle">${dayLbl}</text>
+        `;
+      }).join('');
+
+      return `<svg viewBox="0 0 ${W} ${H}">
+        <line x1="${padL}" y1="${22 + chartH}" x2="${W - padL}" y2="${22 + chartH}" stroke="#E7E0D5" stroke-width="1.5" />
+        ${bars}
+      </svg>`;
+    }
+
+    function buildSixMonthTrendSvg() {
+      const months = [];
+      for (let i = 5; i >= 0; i--) {
+        const d = new Date();
+        d.setMonth(d.getMonth() - i);
+        const mk = getMonthKey(d.toISOString());
+        const lbl = d.toLocaleDateString('en-IN', { month: 'short' });
+        const sales = state.bills.filter(b => getMonthKey(b.date) === mk).reduce((s, b) => s + Number(b.total || 0), 0);
+        const exp = state.cashbook.filter(c => getMonthKey(c.date) === mk && c.type === 'OUT').reduce((s, c) => s + Number(c.amount || 0), 0);
+        const profit = Math.max(0, sales - exp);
+        months.push({ mk, lbl, sales, profit });
+      }
+
+      const maxVal = Math.max(200, ...months.map(m => m.sales));
+      const W = 360, H = 155, padL = 10, chartH = 105;
+      const slotW = (W - padL * 2) / months.length;
+
+      const bars = months.map((m, i) => {
+        const xc = padL + i * slotW + slotW / 2;
+        const sH = Math.round((m.sales / maxVal) * chartH);
+        const pH = Math.round((m.profit / maxVal) * chartH);
+        return `
+          <rect x="${xc - 13}" y="${22 + chartH - sH}" width="11" height="${Math.max(2, sH)}" rx="3" fill="#B45309" />
+          <rect x="${xc + 2}" y="${22 + chartH - pH}" width="11" height="${Math.max(2, pH)}" rx="3" fill="#059669" />
+          <text x="${xc}" y="${18 + chartH - sH}" font-size="8.5" font-weight="700" fill="#44403C" text-anchor="middle">${m.sales > 0 ? '₹' + Math.round(m.sales) : ''}</text>
+          <text x="${xc}" y="${H - 6}" font-size="10" font-weight="700" fill="#57534E" text-anchor="middle">${m.lbl}</text>
+        `;
+      }).join('');
+
+      return `<svg viewBox="0 0 ${W} ${H}">
+        <line x1="${padL}" y1="${22 + chartH}" x2="${W - padL}" y2="${22 + chartH}" stroke="#E7E0D5" stroke-width="1.5" />
+        ${bars}
+      </svg>`;
+    }
+
+    function buildPaymentDonutSvg(cash, upi, khata) {
+      const total = cash + upi + khata;
+      const r = 38, c = 2 * Math.PI * r;
+      const cashLen = total > 0 ? (cash / total) * c : 0;
+      const upiLen = total > 0 ? (upi / total) * c : 0;
+      const khataLen = total > 0 ? (khata / total) * c : 0;
+
+      return `
+        <div style="display:flex;align-items:center;gap:14px;">
+          <svg width="104" height="104" viewBox="0 0 104 104" style="flex-shrink:0;">
+            <circle cx="52" cy="52" r="${r}" fill="none" stroke="#E7E5E4" stroke-width="14" />
+            ${total > 0 ? `
+              <circle cx="52" cy="52" r="${r}" fill="none" stroke="#059669" stroke-width="14"
+                stroke-dasharray="${cashLen} ${c}" transform="rotate(-90 52 52)" />
+              <circle cx="52" cy="52" r="${r}" fill="none" stroke="#2563EB" stroke-width="14"
+                stroke-dasharray="${upiLen} ${c}" stroke-dashoffset="${-cashLen}" transform="rotate(-90 52 52)" />
+              <circle cx="52" cy="52" r="${r}" fill="none" stroke="#E11D48" stroke-width="14"
+                stroke-dasharray="${khataLen} ${c}" stroke-dashoffset="${-(cashLen + upiLen)}" transform="rotate(-90 52 52)" />
+            ` : ''}
+            <text x="52" y="55" font-size="11" font-weight="800" fill="#1C1917" text-anchor="middle">${inr(total)}</text>
+          </svg>
+          <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+            <div class="flex-between text-xs font-bold">
+              <span>🟢 Cash Drawer</span>
+              <span class="text-emerald">${inr(cash)}</span>
+            </div>
+            <div class="flex-between text-xs font-bold">
+              <span>🔵 UPI / Digital</span>
+              <span class="text-blue">${inr(upi)}</span>
+            </div>
+            <div class="flex-between text-xs font-bold">
+              <span>🔴 Daily Khata</span>
+              <span class="text-rose">${inr(khata)}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function shareWhatsAppReport() {
+      const { bills, entries } = getFilteredReportData();
+      const sales = bills.reduce((s, b) => s + Number(b.total || 0), 0);
+      const exp = entries.filter(e => e.type === 'OUT').reduce((s, e) => s + Number(e.amount || 0), 0);
+      const cash = bills.reduce((s, b) => s + Number(b.cashPaid || 0), 0);
+      const upi = bills.reduce((s, b) => s + Number(b.upiPaid || 0), 0);
+      const khata = bills.reduce((s, b) => s + Number(b.khataPaid || 0), 0);
+
+      const msg = `*${state.settings.hotelName} — Business Report (${reportPeriod})*\n\n• Total Bills: ${bills.length}\n• Gross Sales: *${inr(sales)}*\n  - Cash: ${inr(cash)}\n  - UPI: ${inr(upi)}\n  - Khata: ${inr(khata)}\n• Total Expenses: ${inr(exp)}\n• *Net Profit: ${inr(sales - exp)}*`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function downloadCsvReport() {
+      const { bills } = getFilteredReportData();
+      const rows = [['Bill ID', 'Date', 'Channel', 'Customer', 'Items', 'Cash', 'UPI', 'Khata', 'Total']];
+      bills.forEach(b => {
+        rows.push([
+          b.id,
+          getLocalDateKey(b.date),
+          b.channel,
+          `"${(b.customerName || '').replace(/"/g, '""')}"`,
+          `"${b.items.map(i => `${i.qty}x ${i.name}`).join('; ').replace(/"/g, '""')}"`,
+          b.cashPaid,
+          b.upiPaid,
+          b.khataPaid,
+          b.total
+        ]);
+      });
+      const csv = rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ChaiKhata_Report_${getLocalDateKey()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('CSV (Excel) report downloaded!');
+    }
+
+    // =========================================================================
+    // 13. PASSWORD-PROTECTED RESET TO ZERO HUB MODAL
+    // =========================================================================
+    function openResetHubModal() {
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <div class="modal-title text-rose">🔐 Password-Protected Reset to Zero</div>
+            <div class="text-xs text-muted">Account password verification required before clearing data</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="card" style="padding:10px;">
+            <div class="font-extrabold text-sm">1. Reset Sales, Galla &amp; Expenses to ₹0</div>
+            <div class="text-xs text-muted" style="margin:3px 0 8px;">Clears all bills, reports, and expenses back to ₹0. Keeps Menu Rates &amp; Customers.</div>
+            <button class="btn btn-amber btn-sm btn-block" onclick="openPasswordVerifyModal('GALLA')">🔐 Reset Sales &amp; Galla to ₹0</button>
+          </div>
+
+          <div class="card" style="padding:10px;">
+            <div class="font-extrabold text-sm">2. Reset All Customer Khata Balances to ₹0</div>
+            <div class="text-xs text-muted" style="margin:3px 0 8px;">Sets every customer's pending balance to ₹0 and clears passbook logs.</div>
+            <button class="btn btn-amber btn-sm btn-block" onclick="openPasswordVerifyModal('KHATA')">🔐 Reset Khata Balances to ₹0</button>
+          </div>
+
+          <div class="card" style="padding:10px;">
+            <div class="font-extrabold text-sm">3. Reset Kitchen Stock Quantities to 0</div>
+            <div class="text-xs text-muted" style="margin:3px 0 8px;">Sets Milk, Chai Patti, Sugar, Oil, Besan, Pav &amp; Cups to 0.</div>
+            <button class="btn btn-amber btn-sm btn-block" onclick="openPasswordVerifyModal('STOCK')">🔐 Reset Kitchen Stock to 0</button>
+          </div>
+
+          <div class="card" style="padding:10px;background:var(--rose-50);border-color:#FDA4AF;">
+            <div class="font-extrabold text-sm text-rose">4. Factory Reset Everything to 0</div>
+            <div class="text-xs text-muted" style="margin:3px 0 8px;">Wipes all bills, charts, open tables, khata balances, opening cash, and stock to 0.</div>
+            <button class="btn btn-rose btn-sm btn-block" onclick="openPasswordVerifyModal('FACTORY')">⚠️ Factory Reset Everything to 0</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function openPasswordVerifyModal(resetType) {
+      const labels = {
+        GALLA: 'Reset Sales, Galla & Expenses to ₹0',
+        KHATA: 'Reset All Customer Khata Balances to ₹0',
+        STOCK: 'Reset Kitchen Stock Quantities to 0',
+        FACTORY: 'Factory Reset Everything to 0'
+      };
+      const isDemo = currentAccount?.email === DEMO_EMAIL;
+
+      openModal(`
+        <div class="modal-head">
+          <div>
+            <div class="modal-title text-rose">🔐 Verify Account Password</div>
+            <div class="text-xs text-muted">${escapeHtml(labels[resetType] || '')}</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="verifyPasswordAndReset(event, '${resetType}')">
+          <div class="modal-body">
+            <div class="card-amber" style="padding:9px 11px;">
+              <div class="text-xs font-extrabold text-amber">Account: ${escapeHtml(currentAccount?.email || '')}</div>
+              <div class="text-xs text-muted" style="margin-top:2px;">
+                Enter your account password to confirm clearing this data.
+                ${isDemo ? `<br/><strong>Demo Account Password: ${DEMO_PASSWORD}</strong>` : ''}
+              </div>
+            </div>
+
+            <div id="reset-pwd-err" class="alert-err" style="display:none;"></div>
+
+            <div>
+              <label class="label">Account Password</label>
+              <input type="password" id="reset-pwd-inp" class="input" required placeholder="Enter password" autofocus />
+            </div>
+          </div>
+          <div class="modal-foot" style="display:grid;grid-template-columns:1fr 1.3fr;gap:8px;">
+            <button type="button" class="btn btn-outline" onclick="openResetHubModal()">← Back</button>
+            <button type="submit" class="btn btn-rose">🔓 Confirm &amp; Reset</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function verifyPasswordAndReset(e, resetType) {
+      e.preventDefault();
+      const entered = document.getElementById('reset-pwd-inp')?.value || '';
+      const errEl = document.getElementById('reset-pwd-err');
+
+      if (!currentAccount || simplePasswordHash(entered) !== currentAccount.passwordHash) {
+        if (errEl) {
+          errEl.textContent = 'Incorrect password! Data was NOT cleared.';
+          errEl.style.display = 'block';
+        }
+        return;
+      }
+
+      closeModal();
+      if (resetType === 'GALLA') {
+        captureUndo('Reset Sales & Galla to ₹0');
+        state.bills = [];
+        state.cashbook = [];
+        state.settings.openingCash = 0;
+        saveState();
+        renderApp();
+        showToast('Sales, Galla & Expenses reset to ₹0!', 'success', true);
+      } else if (resetType === 'KHATA') {
+        captureUndo('Reset All Khata to ₹0');
+        state.khataCustomers.forEach(c => { c.balance = 0; c.entries = []; });
+        saveState();
+        renderApp();
+        showToast('All Khata balances reset to ₹0!', 'success', true);
+      } else if (resetType === 'STOCK') {
+        captureUndo('Reset Kitchen Stock to 0');
+        state.kitchenStock.forEach(s => { s.qty = 0; });
+        saveState();
+        renderApp();
+        showToast('Kitchen stock reset to 0!', 'success', true);
+      } else if (resetType === 'FACTORY') {
+        captureUndo('Factory Reset Everything');
+        state.bills = [];
+        state.cashbook = [];
+        state.openOrders = {};
+        state.settings.openingCash = 0;
+        state.khataCustomers.forEach(c => { c.balance = 0; c.entries = []; });
+        state.kitchenStock.forEach(s => { s.qty = 0; });
+        activeCart = [];
+        currentOrderTarget = 'Counter';
+        parcelEnabled = false;
+        saveState();
+        renderApp();
+        showToast('Everything reset to 0!', 'success', true);
+      }
+    }
+
+    // =========================================================================
+    // 14. ACCOUNT MODAL (SHOP SETTINGS, CHANGE PASSWORD, BACKUP & LOGOUT)
+    // =========================================================================
+    function openAccountModal() {
+      openModal(`
+        <div class="modal-head">
+          <div class="modal-title">👤 Account &amp; Hotel Settings</div>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="card-amber" style="padding:9px 11px;">
+            <div class="text-xs font-extrabold text-amber">Signed-In Client Account</div>
+            <div class="text-sm font-bold" style="margin-top:2px;">📧 ${escapeHtml(currentAccount?.email || '')}</div>
+          </div>
+
+          <form onsubmit="saveHotelSettings(event)" style="display:flex;flex-direction:column;gap:8px;">
+            <div>
+              <label class="label">Hotel / Tapri Name</label>
+              <input type="text" name="hotelName" class="input" required value="${escapeHtml(state.settings.hotelName)}" />
+            </div>
+            <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:8px;">
+              <div>
+                <label class="label">Shop UPI ID</label>
+                <input type="text" name="upiId" class="input" required value="${escapeHtml(state.settings.upiId)}" />
+              </div>
+              <div>
+                <label class="label">Parcel Charge (₹)</label>
+                <input type="number" name="parcelCharge" class="input" value="${state.settings.parcelCharge}" />
+              </div>
+            </div>
+            <div>
+              <label class="label">Opening Galla Cash (₹)</label>
+              <input type="number" name="openingCash" class="input" value="${state.settings.openingCash || 0}" />
+            </div>
+            <button type="submit" class="btn btn-emerald btn-sm btn-block">Save Hotel Settings</button>
+          </form>
+
+          <!-- Change Password Form -->
+          <form onsubmit="handleChangePassword(event)" style="border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:7px;">
+            <div class="font-extrabold text-xs text-muted" style="text-transform:uppercase;">🔑 Change Account Password</div>
+            <div id="chg-pwd-msg"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+              <input type="password" name="oldPwd" class="input" required placeholder="Current password" />
+              <input type="password" name="newPwd" class="input" required minlength="4" placeholder="New password (4+)" />
+            </div>
+            <button type="submit" class="btn btn-outline btn-sm btn-block">Update Password</button>
+          </form>
+        </div>
+
+        <div class="modal-foot" style="display:flex;flex-direction:column;gap:7px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+            <button class="btn btn-outline btn-sm" onclick="exportJsonBackup()">💾 Download Backup</button>
+            <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+              📂 Restore Backup
+              <input type="file" accept=".json" style="display:none;" onchange="importJsonBackup(event)" />
+            </label>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+            <button class="btn btn-rose btn-sm" onclick="openResetHubModal()">🔐 Reset to 0</button>
+            <button class="btn btn-dark btn-sm" onclick="logoutCurrentAccount()">🚪 Logout</button>
+          </div>
+        </div>
+      `);
+    }
+
+    async function saveHotelSettings(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.settings.hotelName = String(fd.get('hotelName')).trim() || 'ChaiKhata POS';
+      state.settings.upiId = String(fd.get('upiId')).trim() || 'chaikhata@upi';
+      state.settings.parcelCharge = Number(fd.get('parcelCharge')) || 0;
+      state.settings.openingCash = Number(fd.get('openingCash')) || 0;
+
+      if (currentAccount) {
+        currentAccount.hotelName = state.settings.hotelName;
+        const reg = await getAccountsRegistry();
+        if (reg[currentAccount.email]) {
+          reg[currentAccount.email].hotelName = state.settings.hotelName;
+          saveAccountsRegistry(reg);
+        }
+      }
+
+      saveState();
+      closeModal();
+      renderApp();
+      showToast('Hotel settings saved!');
+    }
+
+    async function handleChangePassword(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const oldPwd = String(fd.get('oldPwd') || '');
+      const newPwd = String(fd.get('newPwd') || '');
+      const msgBox = document.getElementById('chg-pwd-msg');
+
+      if (!currentAccount || simplePasswordHash(oldPwd) !== currentAccount.passwordHash) {
+        if (msgBox) msgBox.innerHTML = `<div class="alert-err">Current password is incorrect.</div>`;
+        return;
+      }
+
+      const newHash = simplePasswordHash(newPwd);
+      currentAccount.passwordHash = newHash;
+      const reg = await getAccountsRegistry();
+      if (reg[currentAccount.email]) {
+        reg[currentAccount.email].passwordHash = newHash;
+        saveAccountsRegistry(reg);
+      }
+      e.target.reset();
+      if (msgBox) msgBox.innerHTML = `<div class="alert-ok">Password updated successfully!</div>`;
+    }
+
+    function exportJsonBackup() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        accountEmail: currentAccount?.email || '',
+        shopData: state
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ChaiKhata_Backup_${getLocalDateKey()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Backup (.json) downloaded!');
+    }
+
+    function importJsonBackup(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const candidate = parsed?.shopData || parsed;
+          if (candidate && candidate.menu && candidate.settings) {
+            captureUndo('Before JSON Restore');
+            state = candidate;
+            saveState();
+            closeModal();
+            renderApp();
+            showToast('Backup restored to this account!', 'success', true);
+          } else {
+            showToast('Invalid backup file', 'danger');
+          }
+        } catch (err) {
+          showToast('Could not read backup file', 'danger');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 15. INITIALIZATION ON WINDOW LOAD
+    // =========================================================================
+    window.onload = async function () {
+      await initIndexedDB();
+      const reg = await getAccountsRegistry();
+      const session = await storageGet(ACTIVE_SESSION_KEY);
+      if (session && session.email && reg[session.email]) {
+        await signInAccount(reg[session.email]);
+      } else {
+        renderAuthScreen();
+      }
+    };
+  </script>
+</body>
+</html>
